@@ -3,119 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Колесо подарков — Massage Assemgul</title>
+  <title>Колесо подарков — Студия массажа «Изобилие»</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     html, body {
-      margin: 0 !important;
-      padding: 0 !important;
+      margin: 0;
+      padding: 0;
       width: 100%;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #552988 0%, #43216b 48%, #2e154c 100%) !important;
+      background: radial-gradient(circle at 50% 20%, #6b259c 0%, #441369 52%, #24073b 100%);
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #ffffff;
       overflow-x: hidden;
     }
 
-    .wheel-page-shell {
+    .page-wrap {
       width: 100%;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 28px 14px 44px;
-      box-sizing: border-box;
-    }
-
-    .wheel-container {
-      width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto;
+      padding: 18px 14px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-sizing: border-box;
-    }
-
-    .main-title {
-      font-size: 25px;
-      line-height: 1.18;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin: 0 0 10px;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.3);
-    }
-
-    .sub-gold {
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #f6e29f;
-      margin: 0 0 8px;
-    }
-
-    .offer-desc {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.84);
-      margin: 0 0 22px;
-    }
-
-    .wheel-panel {
-      width: 100%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(229, 195, 114, 0.36);
-      border-radius: 22px;
-      padding: 22px 14px 18px;
-      box-shadow: 0 18px 42px rgba(17, 6, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      margin-bottom: 18px;
-      box-sizing: border-box;
-    }
-
-    .wheel-wrapper {
       position: relative;
-      width: 296px;
-      height: 296px;
-      margin: 0 auto 20px;
+    }
+
+    .top-city {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #fff6d6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .top-city::before,
+    .top-city::after {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #f5cf6e);
+    }
+
+    .top-city::after {
+      background: linear-gradient(270deg, transparent, #f5cf6e);
+    }
+
+    .studio-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .brand-script {
+      font-family: 'Marck Script', cursive;
+      font-size: 46px;
+      line-height: 1.05;
+      color: #ffd86b;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 200, 70, 0.35);
+      margin: 2px 0 10px;
+    }
+
+    .ribbon-banner {
+      width: 106%;
+      background: linear-gradient(180deg, #ffe58f 0%, #e4aa32 48%, #9e6809 100%);
+      border-top: 2px solid #fff3bd;
+      border-bottom: 2px solid #784b00;
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .ribbon-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #2b0c46;
+      line-height: 1.15;
+    }
+
+    .ribbon-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: #361057;
+      margin-top: 2px;
+    }
+
+    .offer-headline {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      margin: 4px 0 14px;
+    }
+
+    .offer-headline span {
+      color: #ffd86b;
+      font-size: 23px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .pointer {
+    .top-pointer {
       position: absolute;
-      top: -12px;
+      top: -10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 34px;
-      height: 44px;
-      z-index: 15;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
-      transition: transform 0.12s ease;
+      width: 38px;
+      height: 46px;
+      z-index: 20;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+      transition: transform 0.1s ease;
     }
 
-    .pointer.tick {
-      transform: translateX(-50%) rotate(-10deg);
+    .top-pointer.tick {
+      transform: translateX(-50%) rotate(-12deg);
     }
 
-    .wheel-outer-ring {
-      width: 288px;
-      height: 288px;
+    .gold-rim {
+      width: 308px;
+      height: 308px;
       border-radius: 50%;
-      padding: 7px;
-      background: linear-gradient(135deg, #f9e8ad 0%, #d4a644 35%, #8f6519 70%, #f5df98 100%);
-      box-shadow: 0 10px 28px rgba(15, 4, 28, 0.55);
+      padding: 10px;
+      background: linear-gradient(145deg, #fff0b3 0%, #dfac38 35%, #8c5a0b 70%, #f7d87c 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 206, 84, 0.35);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-sizing: border-box;
+    }
+
+    .bulbs-ring {
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .bulb {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fffbe0;
+      box-shadow: 0 0 8px #ffe484, 0 0 12px #ffbe2e;
+      transform: translate(-50%, -50%);
     }
 
     canvas#wheelCanvas {
@@ -123,130 +175,148 @@
       height: 100%;
       border-radius: 50%;
       display: block;
+      position: relative;
+      z-index: 2;
     }
 
-    .wheel-center {
+    .center-medallion {
       position: absolute;
-      width: 56px;
-      height: 56px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff4c8 0%, #e4be63 55%, #a87b24 100%);
-      border: 3px solid #482472;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+      background: radial-gradient(circle at 35% 30%, #fff5c7 0%, #e5b23c 55%, #8d5b0c 100%);
+      border: 3px solid #3c125e;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 10;
+      z-index: 12;
       pointer-events: none;
-    }
-
-    .wheel-center svg {
-      width: 20px;
-      height: 20px;
-      fill: #3e1d63;
     }
 
     .spin-btn {
       width: 100%;
-      max-width: 286px;
-      height: 50px;
-      border: none;
+      max-width: 280px;
+      height: 48px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #cda042 0%, #f6e29c 50%, #c8993a 100%);
-      color: #2b1246;
+      border: 2px solid #fff2bd;
+      background: linear-gradient(180deg, #ffe796 0%, #dfab36 52%, #9e6809 100%);
+      color: #280a42;
       font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(212, 166, 68, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.75);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
-      margin: 0 auto 18px;
-      display: block;
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 214, 92, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      margin-bottom: 14px;
     }
 
     .spin-btn:hover:not(:disabled) {
+      filter: brightness(1.05);
       transform: translateY(-1px);
     }
 
     .spin-btn:disabled {
-      opacity: 0.7;
+      opacity: 0.72;
       cursor: not-allowed;
     }
 
-    .prizes-grid {
+    .info-cards {
+      width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      text-align: left;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
-    .prize-card {
-      background: rgba(45, 20, 74, 0.62);
-      border: 1px solid rgba(229, 195, 114, 0.28);
+    .info-card {
+      background: linear-gradient(180deg, #541d7d 0%, #320c50 100%);
+      border: 1.5px solid #e6b542;
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 8px 5px;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 60px;
-      box-sizing: border-box;
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .prize-card.active-win {
-      border-color: #f6e29f;
-      background: rgba(223, 183, 92, 0.22);
-    }
-
-    .prize-icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      min-height: 74px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .prize-text {
-      font-size: 11px;
-      line-height: 1.3;
-      font-weight: 600;
+    .info-icon {
+      font-size: 16px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .info-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.2;
       color: #ffffff;
     }
 
-    .rules-text {
-      font-size: 11.5px;
-      line-height: 1.48;
-      color: rgba(255, 255, 255, 0.78);
-      max-width: 390px;
-      margin: 0 auto;
-      padding: 0 6px;
+    .info-label strong {
+      color: #ffd86b;
+      font-size: 10.5px;
+      display: block;
     }
 
-    .rules-text p {
+    .wa-pill-btn {
+      width: 100%;
+      max-width: 360px;
+      height: 46px;
+      border-radius: 999px;
+      border: 2px solid #f7d87c;
+      background: linear-gradient(180deg, #fff0b8 0%, #e4b039 55%, #9c670a 100%);
+      color: #25083d;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .wa-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .footer-tagline {
+      font-family: 'Marck Script', cursive;
+      font-size: 21px;
+      color: #ffe89e;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
       margin: 0;
-    }
-
-    .rules-text p + p {
-      margin-top: 6px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 7, 34, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(16, 4, 28, 0.84);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
     }
 
     .modal-backdrop.open {
@@ -254,441 +324,391 @@
       pointer-events: auto;
     }
 
-    .modal-card {
+    .modal-box {
       width: 100%;
-      max-width: 390px;
-      background: linear-gradient(180deg, #4b2677 0%, #311750 100%);
-      border: 1.5px solid #dfb75c;
-      border-radius: 22px;
-      padding: 26px 20px 22px;
+      max-width: 370px;
+      background: linear-gradient(180deg, #571f82 0%, #2d0b49 100%);
+      border: 2px solid #f2c95c;
+      border-radius: 20px;
+      padding: 24px 18px 20px;
       text-align: center;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
       position: relative;
-      box-sizing: border-box;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .modal-close {
       position: absolute;
-      top: 12px;
+      top: 10px;
       right: 14px;
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 22px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 24px;
       cursor: pointer;
     }
 
-    .modal-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(246, 226, 159, 0.14);
-      border: 1px solid rgba(246, 226, 159, 0.35);
-      color: #f6e29f;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0 0 8px;
-    }
-
-    .modal-prize-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px dashed #f6e29f;
-      border-radius: 14px;
-      padding: 14px 12px;
+    .modal-prize {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed #ffd86b;
+      border-radius: 12px;
+      padding: 12px;
       margin: 12px 0 16px;
+      color: #ffd86b;
       font-size: 15px;
       font-weight: 800;
-      color: #f6e29f;
-      line-height: 1.35;
     }
 
-    .modal-sub {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.84);
-      margin: 0 0 18px;
-    }
-
-    .wa-btn {
+    .modal-wa-btn {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border: none;
       border-radius: 999px;
-      background: linear-gradient(90deg, #cda042 0%, #f6e29c 50%, #c8993a 100%);
-      color: #2b1246;
+      background: linear-gradient(90deg, #d69e2e 0%, #ffea9f 50%, #cc9323 100%);
+      color: #25083d;
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-weight: 900;
       text-transform: uppercase;
       cursor: pointer;
-    }
-
-    @media (max-width: 360px) {
-      .wheel-wrapper {
-        width: 266px;
-        height: 266px;
-      }
-      .wheel-outer-ring {
-        width: 260px;
-        height: 260px;
-      }
-      .main-title {
-        font-size: 22px;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="wheel-page-shell">
-    <main class="wheel-container">
-      <h1 class="main-title" id="mainTitle">КОЛЕСО ПОДАРКОВ<br>MASSAGE ASSEMGUL</h1>
-      <div class="sub-gold">КРУТИТЕ И ЗАБИРАЙТЕ ПОДАРОК</div>
-      <p class="offer-desc">Скидки и подарки на массаж — до 30% на курс</p>
+  <div class="page-wrap">
+    <div class="top-city">г. Актобе</div>
+    <p class="studio-sub">Студия массажа</p>
+    <div class="brand-script">Изобилие</div>
 
-      <section class="wheel-panel">
-        <div class="wheel-wrapper">
-          <svg class="pointer" id="wheelPointer" viewBox="0 0 40 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ptrGold" x1="0" y1="0" x2="40" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF2C2"/>
-                <stop offset="50%" stop-color="#DFB75C"/>
-                <stop offset="100%" stop-color="#9A6E1C"/>
-              </linearGradient>
-            </defs>
-            <path d="M20 50C20 50 37 30.5 37 18C37 8.61116 29.3888 1 20 1C10.6112 1 3 8.61116 3 18C3 30.5 20 50 20 50Z" fill="url(#ptrGold)" stroke="#3D1C61" stroke-width="2.2"/>
-            <circle cx="20" cy="17" r="6" fill="#3D1C61"/>
+    <div class="ribbon-banner">
+      <div class="ribbon-title">Крутите и забирайте подарок!</div>
+      <div class="ribbon-sub">от студии массажа «Изобилие»</div>
+    </div>
+
+    <div class="offer-headline">
+      Скидки и подарки<br>на массаж <span>до 50%!</span>
+    </div>
+
+    <div class="wheel-stage">
+      <svg class="top-pointer" id="pointerEl" viewBox="0 0 40 50" fill="none">
+        <defs>
+          <linearGradient id="ptrGrad" x1="0" y1="0" x2="40" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF3BD"/>
+            <stop offset="50%" stop-color="#E2AE38"/>
+            <stop offset="100%" stop-color="#8C5909"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 48C20 48 37 29 37 17.5C37 8.3873 29.3888 1 20 1C10.6112 1 3 8.3873 3 17.5C3 29 20 48 20 48Z" fill="url(#ptrGrad)" stroke="#350d54" stroke-width="2.2"/>
+        <circle cx="20" cy="17" r="6" fill="#350d54"/>
+      </svg>
+
+      <div class="gold-rim">
+        <div class="bulbs-ring" id="bulbsRing"></div>
+        <canvas id="wheelCanvas" width="580" height="580"></canvas>
+        <div class="center-medallion">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="#3b105c">
+            <path d="M16 5C13.5 9.5 13.5 14 16 18C18.5 14 18.5 9.5 16 5ZM9.5 10C8.5 14.5 10.5 18.5 15 21C13.5 16.5 12 13 9.5 10ZM22.5 10C20 13 18.5 16.5 17 21C21.5 18.5 23.5 14.5 22.5 10ZM6 16C7 20.5 10.5 23 15.5 23.5C12.5 20.5 9.5 18 6 16ZM26 16C22.5 18 19.5 20.5 16.5 23.5C21.5 23 25 20.5 26 16Z"/>
           </svg>
-
-          <div class="wheel-outer-ring">
-            <canvas id="wheelCanvas" width="560" height="560"></canvas>
-            <div class="wheel-center">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
-              </svg>
-            </div>
-          </div>
         </div>
+      </div>
+    </div>
 
-        <button class="spin-btn" id="spinBtn">КРУТИТЬ КОЛЕСО</button>
+    <button class="spin-btn" id="spinBtn">КРУТИТЬ КОЛЕСО</button>
 
-        <div class="prizes-grid" id="prizesGrid"></div>
-      </section>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">👤</div>
+        <div class="info-label"><strong>Один</strong>номер телефона — одна попытка</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⭐</div>
+        <div class="info-label"><strong>Акция</strong>для новых клиентов</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📅</div>
+        <div class="info-label"><strong>Приз действует</strong>1 месяц</div>
+      </div>
+    </div>
 
-      <footer class="rules-text">
-        <p>Один номер телефона — одна попытка. Акция для новых клиентов.</p>
-        <p>Приз действует 1 месяц, не суммируется с другими акциями и не обменивается на деньги. Запись заранее через WhatsApp.</p>
-      </footer>
-    </main>
+    <button class="wa-pill-btn" id="directWaBtn">
+      <span class="wa-circle">✆</span>
+      <span>Запись заранее через WhatsApp</span>
+    </button>
+
+    <p class="footer-tagline">Подарите себе красоту, здоровье и релакс!</p>
   </div>
 
-  <div class="modal-backdrop" id="resultModal">
-    <div class="modal-card">
-      <button class="modal-close" id="closeModalBtn" aria-label="Закрыть">&times;</button>
-      <div class="modal-badge">Поздравляем!</div>
-      <h2 class="modal-title">Ваш подарок готов</h2>
-      <div class="modal-prize-box" id="wonPrizeText">Скидка 20% на следующий визит</div>
-      <p class="modal-sub">Нажмите кнопку ниже — откроется чат в WhatsApp с готовым сообщением о вашем призе:</p>
-      <button class="wa-btn" id="claimWaBtn">ЗАБРАТЬ ПРИЗ В WHATSAPP</button>
+  <div class="modal-backdrop" id="winModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">&times;</button>
+      <div style="font-size:11px;font-weight:800;color:#ffd86b;letter-spacing:1px;text-transform:uppercase;">Поздравляем!</div>
+      <h3 style="margin:6px 0 4px;font-size:19px;font-weight:800;">Ваш выигрыш</h3>
+      <div class="modal-prize" id="modalPrizeText">Сертификат 15 000</div>
+      <p style="margin:0 0 14px;font-size:12px;color:rgba(255,255,255,0.84);">Нажмите кнопку, чтобы забронировать приз в WhatsApp:</p>
+      <button class="modal-wa-btn" id="modalWaBtn">Забрать приз в WhatsApp</button>
     </div>
   </div>
 
   <script>
     const CONFIG = {
       whatsappPhone: '77016734558',
-      googleScriptUrl: '',
       oneSpinPerBrowser: true,
-      prizes: [
+      sectors: [
         {
           id: 0,
-          wheelLines: ['СЛЕД. ВИЗИТ', '-20%'],
-          cardIcon: '🏷️',
-          cardText: 'Скидка 20% на следующий визит',
-          fullTitle: 'Скидка 20% на следующий визит',
-          weight: 28,
-          bg: '#64329b',
-          textColor: '#ffffff'
+          lines: ['Сертификат', '15 000'],
+          icon: '🧘',
+          prizeFull: 'Сертификат 15 000',
+          weight: 18,
+          bg: '#fffaf0',
+          color: '#26093d',
+          subColor: '#b57b08'
         },
         {
           id: 1,
-          wheelLines: ['ЛИЦО', 'В ПОДАРОК'],
-          cardIcon: '🎁',
-          cardText: 'Массаж лица 20 минут в подарок',
-          fullTitle: 'Массаж лица 20 минут в подарок',
+          lines: ['Массаж лица', '20 минут', 'В ПОДАРОК'],
+          icon: '🎁',
+          prizeFull: 'Массаж лица 20 минут в подарок',
           weight: 22,
-          bg: '#f8f6fb',
-          textColor: '#321652'
+          bg: '#4b1375',
+          color: '#ffffff',
+          subColor: '#ffd86b'
         },
         {
           id: 2,
-          wheelLines: ['ШЕЯ', 'В ПОДАРОК'],
-          cardIcon: '👑',
-          cardText: 'Массаж шейно-воротниковой зоны 15 минут в подарок',
-          fullTitle: 'Массаж шейно-воротниковой зоны 15 минут в подарок',
-          weight: 22,
-          bg: '#64329b',
-          textColor: '#ffffff'
+          lines: ['Общий массаж', '2 часа', 'СКИДКА', '50%'],
+          icon: '🕒',
+          prizeFull: 'Общий массаж 2 часа — скидка 50%',
+          weight: 10,
+          bg: '#fffaf0',
+          color: '#26093d',
+          subColor: '#b57b08'
         },
         {
           id: 3,
-          wheelLines: ['КОМПЛЕКС', '-5 000 〒'],
-          cardIcon: '✨',
-          cardText: 'Скидка 5 000 ₸ на комплексный массаж 2 часа',
-          fullTitle: 'Скидка 5 000 ₸ на комплексный массаж 2 часа',
-          weight: 15,
-          bg: '#f8f6fb',
-          textColor: '#321652'
+          lines: ['Массаж головы', '15 минут', 'В ПОДАРОК'],
+          icon: '🎁',
+          prizeFull: 'Массаж головы 15 минут в подарок',
+          weight: 22,
+          bg: '#4b1375',
+          color: '#ffffff',
+          subColor: '#ffd86b'
         },
         {
           id: 4,
-          wheelLines: ['ЛИЦО', '-20%'],
-          cardIcon: '🌸',
-          cardText: 'Скидка 20% на массаж лица',
-          fullTitle: 'Скидка 20% на массаж лица',
-          weight: 11,
-          bg: '#64329b',
-          textColor: '#ffffff'
+          lines: ['Массаж спины', 'СКИДКА', '10%'],
+          icon: '💆',
+          prizeFull: 'Массаж спины — скидка 10%',
+          weight: 20,
+          bg: '#fffaf0',
+          color: '#26093d',
+          subColor: '#b57b08'
         },
         {
           id: 5,
-          wheelLines: ['ВЕСЬ КУРС', '-30%'],
-          cardIcon: '💎',
-          cardText: 'Скидка 30% на весь курс',
-          fullTitle: 'Скидка 30% на весь курс',
-          weight: 2,
-          bg: '#f8f6fb',
-          textColor: '#321652'
+          lines: ['Сертификат', '10 000'],
+          icon: '🏺',
+          prizeFull: 'Сертификат 10 000',
+          weight: 18,
+          bg: '#4b1375',
+          color: '#ffffff',
+          subColor: '#ffd86b'
         }
       ]
     };
 
     const canvas = document.getElementById('wheelCanvas');
     const ctx = canvas.getContext('2d');
+    const bulbsRing = document.getElementById('bulbsRing');
+    const pointerEl = document.getElementById('pointerEl');
     const spinBtn = document.getElementById('spinBtn');
-    const prizesGrid = document.getElementById('prizesGrid');
-    const pointerEl = document.getElementById('wheelPointer');
+    const directWaBtn = document.getElementById('directWaBtn');
 
-    const resultModal = document.getElementById('resultModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const wonPrizeText = document.getElementById('wonPrizeText');
-    const claimWaBtn = document.getElementById('claimWaBtn');
+    const winModal = document.getElementById('winModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalPrizeText = document.getElementById('modalPrizeText');
+    const modalWaBtn = document.getElementById('modalWaBtn');
 
-    const STORAGE_KEY = 'massage_wheel_saved_result_v3';
-    const numSectors = CONFIG.prizes.length;
-    const arcSize = (2 * Math.PI) / numSectors;
+    const STORAGE_KEY = 'izobilie_wheel_result_v1';
+    const count = CONFIG.sectors.length;
+    const stepArc = (Math.PI * 2) / count;
 
-    let currentRotation = 0;
-    let isSpinning = false;
-    let selectedPrize = null;
-    let lastSectorIndex = -1;
+    let angle = 0;
+    let spinning = false;
+    let wonSector = null;
+    let lastTickSector = -1;
 
-    function renderPrizeCards() {
-      prizesGrid.innerHTML = '';
-      CONFIG.prizes.forEach((prize) => {
-        const card = document.createElement('div');
-        card.className = 'prize-card';
-        card.id = `prize-card-${prize.id}`;
-        card.innerHTML = `
-          <div class="prize-icon">${prize.cardIcon}</div>
-          <div class="prize-text">${prize.cardText}</div>
-        `;
-        prizesGrid.appendChild(card);
-      });
+    function createBulbs() {
+      const totalBulbs = 24;
+      for (let i = 0; i < totalBulbs; i++) {
+        const deg = (i * 360) / totalBulbs;
+        const rad = (deg * Math.PI) / 180;
+        const x = 50 + 48.2 * Math.cos(rad);
+        const y = 50 + 48.2 * Math.sin(rad);
+        const dot = document.createElement('span');
+        dot.className = 'bulb';
+        dot.style.left = `${x}%`;
+        dot.style.top = `${y}%`;
+        bulbsRing.appendChild(dot);
+      }
     }
 
-    function drawWheel(rotationAngle = 0) {
-      const size = canvas.width;
-      const center = size / 2;
-      const radius = center - 4;
+    function drawWheel(rot = 0) {
+      const w = canvas.width;
+      const cx = w / 2;
+      const cy = w / 2;
+      const r = cx - 4;
 
-      ctx.clearRect(0, 0, size, size);
-      const startOffset = -Math.PI / 2 + rotationAngle;
+      ctx.clearRect(0, 0, w, w);
+      const startBase = -Math.PI / 2 + rot;
 
-      for (let i = 0; i < numSectors; i++) {
-        const prize = CONFIG.prizes[i];
-        const angleStart = startOffset + i * arcSize;
-        const angleEnd = angleStart + arcSize;
+      for (let i = 0; i < count; i++) {
+        const s = CONFIG.sectors[i];
+        const a0 = startBase + i * stepArc;
+        const a1 = a0 + stepArc;
 
         ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, angleStart, angleEnd);
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, a0, a1);
         ctx.closePath();
-        ctx.fillStyle = prize.bg;
+        ctx.fillStyle = s.bg;
         ctx.fill();
 
         ctx.lineWidth = 3;
-        ctx.strokeStyle = '#dfb75c';
+        ctx.strokeStyle = '#e5b33b';
         ctx.stroke();
 
         ctx.save();
-        ctx.translate(center, center);
-        const midAngle = angleStart + arcSize / 2;
-        ctx.rotate(midAngle + Math.PI / 2);
-
-        ctx.fillStyle = prize.textColor;
+        ctx.translate(cx, cy);
+        ctx.rotate(a0 + stepArc / 2 + Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const lines = prize.wheelLines;
-        const textRadius = radius * 0.62;
+        const dist = r * 0.63;
+        const lines = s.lines;
+        const lineHeight = 20;
+        const startY = -dist - ((lines.length - 1) * lineHeight) / 2;
 
-        if (lines.length === 2) {
-          ctx.font = '800 18px Montserrat, sans-serif';
-          ctx.fillText(lines[0], 0, -textRadius - 10);
-          ctx.font = '900 19px Montserrat, sans-serif';
-          ctx.fillText(lines[1], 0, -textRadius + 13);
-        } else {
-          ctx.font = '800 18px Montserrat, sans-serif';
-          ctx.fillText(lines[0], 0, -textRadius);
-        }
+        lines.forEach((line, idx) => {
+          const isHighlight = line.includes('50%') || line.includes('10%') || line.includes('15 000') || line.includes('10 000') || line.includes('ПОДАРОК');
+          ctx.font = isHighlight
+            ? '900 18px Montserrat, sans-serif'
+            : '700 14px Montserrat, sans-serif';
+          ctx.fillStyle = isHighlight ? s.subColor : s.color;
+          ctx.fillText(line, 0, startY + idx * lineHeight);
+        });
+
+        ctx.font = '18px sans-serif';
+        ctx.fillText(s.icon, 0, -r * 0.34);
 
         ctx.restore();
       }
     }
 
-    function pickWeightedPrizeIndex() {
-      const totalWeight = CONFIG.prizes.reduce((sum, item) => sum + item.weight, 0);
-      let random = Math.random() * totalWeight;
-      for (let i = 0; i < CONFIG.prizes.length; i++) {
-        if (random < CONFIG.prizes[i].weight) {
-          return i;
-        }
-        random -= CONFIG.prizes[i].weight;
+    function pickWeighted() {
+      const sum = CONFIG.sectors.reduce((acc, item) => acc + item.weight, 0);
+      let rnd = Math.random() * sum;
+      for (let i = 0; i < count; i++) {
+        if (rnd < CONFIG.sectors[i].weight) return i;
+        rnd -= CONFIG.sectors[i].weight;
       }
       return 0;
     }
 
-    function computeTargetRotation(targetIndex, baseRotation) {
-      const sectorCenterOffset = (targetIndex + 0.5) * arcSize;
-      const jitter = (Math.random() - 0.5) * arcSize * 0.5;
-      const desiredMod = ((-sectorCenterOffset + jitter) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-      const currentMod = ((baseRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-
-      let delta = desiredMod - currentMod;
-      if (delta <= 0) delta += 2 * Math.PI;
-
-      const fullSpins = 6 * 2 * Math.PI;
-      return baseRotation + fullSpins + delta;
+    function calcTargetAngle(idx, current) {
+      const centerOffset = (idx + 0.5) * stepArc;
+      const jitter = (Math.random() - 0.5) * stepArc * 0.45;
+      const targetMod = (((-centerOffset + jitter) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const currMod = ((current % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let delta = targetMod - currMod;
+      if (delta <= 0) delta += Math.PI * 2;
+      return current + Math.PI * 2 * 6 + delta;
     }
 
-    function easeOutQuart(t) {
+    function easeOut(t) {
       return 1 - Math.pow(1 - t, 4);
     }
 
-    function startSpin() {
-      if (isSpinning) return;
+    function openWhatsApp(text) {
+      const url = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function showModal(sector) {
+      modalPrizeText.textContent = sector.prizeFull;
+      winModal.classList.add('open');
+    }
+
+    function spinWheel() {
+      if (spinning) return;
 
       if (CONFIG.oneSpinPerBrowser) {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
-            selectedPrize = CONFIG.prizes.find(p => p.id === parsed.prizeId) || CONFIG.prizes[0];
-            openWinModal(selectedPrize);
+            wonSector = CONFIG.sectors.find(x => x.id === parsed.id) || CONFIG.sectors[0];
+            showModal(wonSector);
             return;
-          } catch (e) {}
+          } catch (_) {}
         }
       }
 
-      isSpinning = true;
+      spinning = true;
       spinBtn.disabled = true;
-      document.querySelectorAll('.prize-card').forEach(c => c.classList.remove('active-win'));
 
-      const winIndex = pickWeightedPrizeIndex();
-      selectedPrize = CONFIG.prizes[winIndex];
+      const idx = pickWeighted();
+      wonSector = CONFIG.sectors[idx];
 
-      const startRotation = currentRotation;
-      const targetRotation = computeTargetRotation(winIndex, startRotation);
-      const duration = 4600;
-      const startTime = performance.now();
+      const startAngle = angle;
+      const endAngle = calcTargetAngle(idx, startAngle);
+      const duration = 4500;
+      const t0 = performance.now();
 
-      function animate(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = easeOutQuart(progress);
+      function frame(now) {
+        const p = Math.min((now - t0) / duration, 1);
+        angle = startAngle + (endAngle - startAngle) * easeOut(p);
+        drawWheel(angle);
 
-        currentRotation = startRotation + (targetRotation - startRotation) * eased;
-        drawWheel(currentRotation);
-
-        const normalized = (((-currentRotation) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-        const currentSector = Math.floor(normalized / arcSize);
-        if (currentSector !== lastSectorIndex) {
-          lastSectorIndex = currentSector;
+        const norm = (((-angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const curSec = Math.floor(norm / stepArc);
+        if (curSec !== lastTickSector) {
+          lastTickSector = curSec;
           pointerEl.classList.add('tick');
-          setTimeout(() => pointerEl.classList.remove('tick'), 70);
+          setTimeout(() => pointerEl.classList.remove('tick'), 65);
         }
 
-        if (progress < 1) {
-          requestAnimationFrame(animate);
+        if (p < 1) {
+          requestAnimationFrame(frame);
         } else {
-          isSpinning = false;
+          spinning = false;
           spinBtn.disabled = false;
-
-          const winCard = document.getElementById(`prize-card-${selectedPrize.id}`);
-          if (winCard) winCard.classList.add('active-win');
-
           if (CONFIG.oneSpinPerBrowser) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              prizeId: selectedPrize.id,
-              timestamp: Date.now()
-            }));
-            spinBtn.textContent = 'ПОСМОТРЕТЬ ВАШ ПРИЗ';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: wonSector.id }));
+            spinBtn.textContent = 'МОЙ ПРИЗ';
           }
-
-          setTimeout(() => {
-            openWinModal(selectedPrize);
-          }, 420);
+          setTimeout(() => showModal(wonSector), 350);
         }
       }
 
-      requestAnimationFrame(animate);
+      requestAnimationFrame(frame);
     }
 
-    function openWinModal(prize) {
-      wonPrizeText.textContent = prize.fullTitle;
-      resultModal.classList.add('open');
-    }
-
-    function closeWinModal() {
-      resultModal.classList.remove('open');
-    }
-
-    claimWaBtn.addEventListener('click', () => {
-      const prizeTitle = selectedPrize ? selectedPrize.fullTitle : 'Бонус с колеса фортуны';
-
-      if (CONFIG.googleScriptUrl) {
-        fetch(CONFIG.googleScriptUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            date: new Date().toLocaleString('ru-RU'),
-            prize: prizeTitle
-          })
-        }).catch(() => {});
-      }
-
-      const message = `Здравствуйте, хочу получить приз с колеса фортуны: ${prizeTitle}`;
-      const waUrl = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
-
-      window.open(waUrl, '_blank');
+    spinBtn.addEventListener('click', spinWheel);
+    closeModal.addEventListener('click', () => winModal.classList.remove('open'));
+    winModal.addEventListener('click', (e) => {
+      if (e.target === winModal) winModal.classList.remove('open');
     });
 
-    spinBtn.addEventListener('click', startSpin);
-    closeModalBtn.addEventListener('click', closeWinModal);
-    resultModal.addEventListener('click', (e) => {
-      if (e.target === resultModal) closeWinModal();
+    modalWaBtn.addEventListener('click', () => {
+      const prize = wonSector ? wonSector.prizeFull : 'Приз с колеса';
+      openWhatsApp(`Здравствуйте! Выиграл в колесе студии «Изобилие»: ${prize}`);
     });
 
-    renderPrizeCards();
+    directWaBtn.addEventListener('click', () => {
+      openWhatsApp('Здравствуйте! Хочу записаться в студию массажа «Изобилие».');
+    });
+
+    createBulbs();
     drawWheel(0);
 
     if (CONFIG.oneSpinPerBrowser) {
@@ -696,14 +716,12 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          const prevPrize = CONFIG.prizes.find(p => p.id === parsed.prizeId);
-          if (prevPrize) {
-            selectedPrize = prevPrize;
-            spinBtn.textContent = 'ПОСМОТРЕТЬ ВАШ ПРИЗ';
-            const winCard = document.getElementById(`prize-card-${prevPrize.id}`);
-            if (winCard) winCard.classList.add('active-win');
+          const found = CONFIG.sectors.find(x => x.id === parsed.id);
+          if (found) {
+            wonSector = found;
+            spinBtn.textContent = 'МОЙ ПРИЗ';
           }
-        } catch (e) {}
+        } catch (_) {}
       }
     }
   </script>
