@@ -6,10 +6,11 @@
   <title>Колесо подарков — Студия массажа «Изобилие»</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -17,287 +18,92 @@
       padding: 0;
       width: 100%;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 20%, #6b259c 0%, #441369 52%, #24073b 100%);
+      background: #1b0430;
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
       overflow-x: hidden;
     }
 
-    .page-wrap {
+    /* Контейнер с самой картинкой в качестве основы */
+    .poster-stage {
+      position: relative;
       width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 18px 14px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
+      max-width: 450px;
+      aspect-ratio: 9 / 16;
+      background-color: #2b0947;
+      background-image: url('./poster.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
     }
 
-    .top-city {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: #fff6d6;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 2px;
-    }
-
-    .top-city::before,
-    .top-city::after {
-      content: "";
-      width: 28px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, #f5cf6e);
-    }
-
-    .top-city::after {
-      background: linear-gradient(270deg, transparent, #f5cf6e);
-    }
-
-    .studio-sub {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0;
-    }
-
-    .brand-script {
-      font-family: 'Marck Script', cursive;
-      font-size: 46px;
-      line-height: 1.05;
-      color: #ffd86b;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 200, 70, 0.35);
-      margin: 2px 0 10px;
-    }
-
-    .ribbon-banner {
-      width: 106%;
-      background: linear-gradient(180deg, #ffe58f 0%, #e4aa32 48%, #9e6809 100%);
-      border-top: 2px solid #fff3bd;
-      border-bottom: 2px solid #784b00;
-      border-radius: 10px;
-      padding: 8px 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      margin-bottom: 8px;
-    }
-
-    .ribbon-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #2b0c46;
-      line-height: 1.15;
-    }
-
-    .ribbon-sub {
-      font-size: 12px;
-      font-weight: 800;
-      color: #361057;
-      margin-top: 2px;
-    }
-
-    .offer-headline {
-      font-size: 17px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      margin: 4px 0 14px;
-    }
-
-    .offer-headline span {
-      color: #ffd86b;
-      font-size: 23px;
-    }
-
-    .wheel-stage {
-      position: relative;
-      width: 320px;
-      height: 320px;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .top-pointer {
+    /* Живое колесо поверх области колеса на картинке */
+    .wheel-overlay {
       position: absolute;
-      top: -10px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 38px;
-      height: 46px;
-      z-index: 20;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
-      transition: transform 0.1s ease;
-    }
-
-    .top-pointer.tick {
-      transform: translateX(-50%) rotate(-12deg);
-    }
-
-    .gold-rim {
-      width: 308px;
-      height: 308px;
-      border-radius: 50%;
-      padding: 10px;
-      background: linear-gradient(145deg, #fff0b3 0%, #dfac38 35%, #8c5a0b 70%, #f7d87c 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 206, 84, 0.35);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bulbs-ring {
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .bulb {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fffbe0;
-      box-shadow: 0 0 8px #ffe484, 0 0 12px #ffbe2e;
+      top: 52.3%;
       transform: translate(-50%, -50%);
+      width: 56.5%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    canvas#wheelCanvas {
+    canvas#spinCanvas {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       display: block;
-      position: relative;
-      z-index: 2;
-    }
-
-    .center-medallion {
-      position: absolute;
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff5c7 0%, #e5b23c 55%, #8d5b0c 100%);
-      border: 3px solid #3c125e;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 12;
-      pointer-events: none;
-    }
-
-    .spin-btn-outer {
-      width: 100%;
-      max-width: 340px;
-      padding: 4px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #e5b23c 0%, #9b660a 100%);
-      border: 2px solid #24073b;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 214, 92, 0.3);
-      margin-bottom: 14px;
-    }
-
-    .spin-btn {
-      width: 100%;
-      height: 46px;
-      border-radius: 999px;
-      border: 2px solid #fff5c4;
-      background: linear-gradient(180deg, #ffe99c 0%, #dfa932 52%, #a66e0c 100%);
-      color: #210738;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(110, 68, 0, 0.45);
-      transition: transform 0.14s ease, filter 0.14s ease;
-      display: block;
     }
 
-    .spin-btn:hover:not(:disabled) {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .spin-btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .spin-btn:disabled {
-      opacity: 0.72;
-      cursor: not-allowed;
-    }
-
-    .info-cards {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .info-card-outer {
-      padding: 3px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #e5b23c 0%, #9b660a 100%);
-      border: 1.5px solid #24073b;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
-    }
-
-    .info-card {
-      height: 100%;
-      min-height: 74px;
-      background: linear-gradient(180deg, #541d7d 0%, #2b0947 100%);
-      border: 1.5px solid #ffe896;
-      border-radius: 11px;
-      padding: 8px 5px;
+    /* Центральный золотой медальон поверх центра колеса */
+    .hub-cap {
+      position: absolute;
+      width: 21%;
+      height: 21%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6ca 0%, #e5b23c 55%, #8c5908 100%);
+      border: 2.5px solid #3c125e;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.8);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 3px rgba(255, 240, 180, 0.35);
+      pointer-events: none;
+      z-index: 12;
     }
 
-    .info-icon {
-      font-size: 16px;
-      line-height: 1;
-      margin-bottom: 4px;
+    /* Невидимая/точная кликабельная зона поверх кнопки «КРУТИТЬ КОЛЕСО» */
+    .spin-hotspot {
+      position: absolute;
+      left: 50%;
+      top: 72.6%;
+      transform: translate(-50%, -50%);
+      width: 58%;
+      height: 5.4%;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 15;
     }
 
-    .info-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
+    .spin-hotspot:active {
+      background: rgba(255, 232, 140, 0.16);
     }
 
-    .info-label strong {
-      color: #ffd86b;
-      font-size: 10.5px;
-      display: block;
-    }
-
-    .footer-tagline {
-      font-family: 'Marck Script', cursive;
-      font-size: 21px;
-      color: #ffe89e;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-      margin: 0;
-    }
-
+    /* Модальное окно выигрыша с переходом в WhatsApp */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 4, 28, 0.84);
+      background: rgba(15, 3, 28, 0.84);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
@@ -314,38 +120,55 @@
       pointer-events: auto;
     }
 
-    .modal-box {
+    .modal-card {
       width: 100%;
-      max-width: 370px;
-      background: linear-gradient(180deg, #571f82 0%, #2d0b49 100%);
-      border: 2px solid #f2c95c;
+      max-width: 360px;
+      background: linear-gradient(180deg, #591f85 0%, #2a0846 100%);
+      border: 2px solid #f5cb5c;
       border-radius: 20px;
-      padding: 24px 18px 20px;
+      padding: 22px 18px 20px;
       text-align: center;
+      color: #ffffff;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .modal-close {
       position: absolute;
-      top: 10px;
-      right: 14px;
+      top: 8px;
+      right: 12px;
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.78);
       font-size: 24px;
       cursor: pointer;
     }
 
+    .modal-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffd868;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
     .modal-prize {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px dashed #ffd86b;
+      border: 1.5px dashed #ffd868;
       border-radius: 12px;
-      padding: 12px;
-      margin: 12px 0 16px;
-      color: #ffd86b;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      color: #ffd868;
       font-size: 15px;
       font-weight: 800;
+      line-height: 1.3;
     }
 
     .modal-wa-btn {
@@ -353,8 +176,8 @@
       height: 46px;
       border: none;
       border-radius: 999px;
-      background: linear-gradient(90deg, #d69e2e 0%, #ffea9f 50%, #cc9323 100%);
-      color: #25083d;
+      background: linear-gradient(90deg, #d79e2c 0%, #ffeb9e 50%, #cb9221 100%);
+      color: #24073d;
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
       font-weight: 900;
@@ -364,80 +187,26 @@
   </style>
 </head>
 <body>
-  <div class="page-wrap">
-    <div class="top-city">г. Актобе</div>
-    <p class="studio-sub">Студия массажа</p>
-    <div class="brand-script">Изобилие</div>
-
-    <div class="ribbon-banner">
-      <div class="ribbon-title">Крутите и забирайте подарок!</div>
-      <div class="ribbon-sub">от студии массажа «Изобилие»</div>
-    </div>
-
-    <div class="offer-headline">
-      Скидки и подарки<br>на массаж <span>до 50%!</span>
-    </div>
-
-    <div class="wheel-stage">
-      <svg class="top-pointer" id="pointerEl" viewBox="0 0 40 50" fill="none">
-        <defs>
-          <linearGradient id="ptrGrad" x1="0" y1="0" x2="40" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFF3BD"/>
-            <stop offset="50%" stop-color="#E2AE38"/>
-            <stop offset="100%" stop-color="#8C5909"/>
-          </linearGradient>
-        </defs>
-        <path d="M20 48C20 48 37 29 37 17.5C37 8.3873 29.3888 1 20 1C10.6112 1 3 8.3873 3 17.5C3 29 20 48 20 48Z" fill="url(#ptrGrad)" stroke="#350d54" stroke-width="2.2"/>
-        <circle cx="20" cy="17" r="6" fill="#350d54"/>
-      </svg>
-
-      <div class="gold-rim">
-        <div class="bulbs-ring" id="bulbsRing"></div>
-        <canvas id="wheelCanvas" width="580" height="580"></canvas>
-        <div class="center-medallion">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="#3b105c">
-            <path d="M16 5C13.5 9.5 13.5 14 16 18C18.5 14 18.5 9.5 16 5ZM9.5 10C8.5 14.5 10.5 18.5 15 21C13.5 16.5 12 13 9.5 10ZM22.5 10C20 13 18.5 16.5 17 21C21.5 18.5 23.5 14.5 22.5 10ZM6 16C7 20.5 10.5 23 15.5 23.5C12.5 20.5 9.5 18 6 16ZM26 16C22.5 18 19.5 20.5 16.5 23.5C21.5 23 25 20.5 26 16Z"/>
-          </svg>
-        </div>
+  <div class="poster-stage" id="posterStage">
+    <div class="wheel-overlay" id="wheelOverlay">
+      <canvas id="spinCanvas" width="520" height="520"></canvas>
+      <div class="hub-cap">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="#3a0d5c">
+          <path d="M16 4C13.5 9 13.5 14 16 18.5C18.5 14 18.5 9 16 4ZM9 9.5C8 14.5 10.2 18.5 15 21.2C13.4 16.5 11.8 12.8 9 9.5ZM23 9.5C20.2 12.8 18.6 16.5 17 21.2C21.8 18.5 24 14.5 23 9.5ZM5.5 16C6.8 20.5 10.5 23.2 15.6 23.8C12.5 20.6 9.2 18 5.5 16ZM26.5 16C22.8 18 19.5 20.6 16.4 23.8C21.5 23.2 25.2 20.5 26.5 16Z"/>
+        </svg>
       </div>
     </div>
 
-    <div class="spin-btn-outer">
-      <button class="spin-btn" id="spinBtn">КРУТИТЬ КОЛЕСО</button>
-    </div>
-
-    <div class="info-cards">
-      <div class="info-card-outer">
-        <div class="info-card">
-          <div class="info-icon">👤</div>
-          <div class="info-label"><strong>Один</strong>номер телефона — одна попытка</div>
-        </div>
-      </div>
-      <div class="info-card-outer">
-        <div class="info-card">
-          <div class="info-icon">⭐</div>
-          <div class="info-label"><strong>Акция</strong>для новых клиентов</div>
-        </div>
-      </div>
-      <div class="info-card-outer">
-        <div class="info-card">
-          <div class="info-icon">📅</div>
-          <div class="info-label"><strong>Приз действует</strong>1 месяц</div>
-        </div>
-      </div>
-    </div>
-
-    <p class="footer-tagline">Подарите себе красоту, здоровье и релакс!</p>
+    <button class="spin-hotspot" id="spinHotspot" aria-label="Крутить колесо"></button>
   </div>
 
-  <div class="modal-backdrop" id="winModal">
-    <div class="modal-box">
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
       <button class="modal-close" id="closeModal" aria-label="Закрыть">&times;</button>
-      <div style="font-size:11px;font-weight:800;color:#ffd86b;letter-spacing:1px;text-transform:uppercase;">Поздравляем!</div>
-      <h3 style="margin:6px 0 4px;font-size:19px;font-weight:800;">Ваш выигрыш</h3>
-      <div class="modal-prize" id="modalPrizeText">Сертификат 15 000</div>
-      <p style="margin:0 0 14px;font-size:12px;color:rgba(255,255,255,0.84);">Нажмите кнопку, чтобы забронировать приз в WhatsApp:</p>
-      <button class="modal-wa-btn" id="modalWaBtn">Забрать приз в WhatsApp</button>
+      <div class="modal-badge">Поздравляем!</div>
+      <h2 class="modal-title">Ваш подарок готов</h2>
+      <div class="modal-prize" id="prizeText">Сертификат 15 000</div>
+      <button class="modal-wa-btn" id="waClaimBtn">Забрать приз в WhatsApp</button>
     </div>
   </div>
 
@@ -453,8 +222,8 @@
           prizeFull: 'Сертификат 15 000',
           weight: 18,
           bg: '#fffaf0',
-          color: '#26093d',
-          subColor: '#b57b08'
+          color: '#24073d',
+          accent: '#b57b06'
         },
         {
           id: 1,
@@ -462,9 +231,9 @@
           icon: '🎁',
           prizeFull: 'Массаж лица 20 минут в подарок',
           weight: 22,
-          bg: '#4b1375',
+          bg: '#4b1275',
           color: '#ffffff',
-          subColor: '#ffd86b'
+          accent: '#ffd868'
         },
         {
           id: 2,
@@ -473,8 +242,8 @@
           prizeFull: 'Общий массаж 2 часа — скидка 50%',
           weight: 10,
           bg: '#fffaf0',
-          color: '#26093d',
-          subColor: '#b57b08'
+          color: '#24073d',
+          accent: '#b57b06'
         },
         {
           id: 3,
@@ -482,9 +251,9 @@
           icon: '🎁',
           prizeFull: 'Массаж головы 15 минут в подарок',
           weight: 22,
-          bg: '#4b1375',
+          bg: '#4b1275',
           color: '#ffffff',
-          subColor: '#ffd86b'
+          accent: '#ffd868'
         },
         {
           id: 4,
@@ -493,8 +262,8 @@
           prizeFull: 'Массаж спины — скидка 10%',
           weight: 20,
           bg: '#fffaf0',
-          color: '#26093d',
-          subColor: '#b57b08'
+          color: '#24073d',
+          accent: '#b57b06'
         },
         {
           id: 5,
@@ -502,53 +271,34 @@
           icon: '🏺',
           prizeFull: 'Сертификат 10 000',
           weight: 18,
-          bg: '#4b1375',
+          bg: '#4b1275',
           color: '#ffffff',
-          subColor: '#ffd86b'
+          accent: '#ffd868'
         }
       ]
     };
 
-    const canvas = document.getElementById('wheelCanvas');
+    const canvas = document.getElementById('spinCanvas');
     const ctx = canvas.getContext('2d');
-    const bulbsRing = document.getElementById('bulbsRing');
-    const pointerEl = document.getElementById('pointerEl');
-    const spinBtn = document.getElementById('spinBtn');
-
-    const winModal = document.getElementById('winModal');
+    const spinHotspot = document.getElementById('spinHotspot');
+    const resultModal = document.getElementById('resultModal');
     const closeModal = document.getElementById('closeModal');
-    const modalPrizeText = document.getElementById('modalPrizeText');
-    const modalWaBtn = document.getElementById('modalWaBtn');
+    const prizeText = document.getElementById('prizeText');
+    const waClaimBtn = document.getElementById('waClaimBtn');
 
-    const STORAGE_KEY = 'izobilie_wheel_result_v1';
+    const STORAGE_KEY = 'massage_poster_wheel_v1';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
     let angle = 0;
     let spinning = false;
-    let wonSector = null;
-    let lastTickSector = -1;
-
-    function createBulbs() {
-      const totalBulbs = 24;
-      for (let i = 0; i < totalBulbs; i++) {
-        const deg = (i * 360) / totalBulbs;
-        const rad = (deg * Math.PI) / 180;
-        const x = 50 + 48.2 * Math.cos(rad);
-        const y = 50 + 48.2 * Math.sin(rad);
-        const dot = document.createElement('span');
-        dot.className = 'bulb';
-        dot.style.left = `${x}%`;
-        dot.style.top = `${y}%`;
-        bulbsRing.appendChild(dot);
-      }
-    }
+    let wonPrize = null;
 
     function drawWheel(rot = 0) {
       const w = canvas.width;
       const cx = w / 2;
       const cy = w / 2;
-      const r = cx - 4;
+      const r = cx - 2;
 
       ctx.clearRect(0, 0, w, w);
       const startBase = -Math.PI / 2 + rot;
@@ -566,7 +316,7 @@
         ctx.fill();
 
         ctx.lineWidth = 3;
-        ctx.strokeStyle = '#e5b33b';
+        ctx.strokeStyle = '#e5b338';
         ctx.stroke();
 
         ctx.save();
@@ -575,18 +325,20 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const dist = r * 0.63;
-        const lines = s.lines;
-        const lineHeight = 20;
-        const startY = -dist - ((lines.length - 1) * lineHeight) / 2;
+        const textRadius = r * 0.66;
+        const stepY = 20;
+        const startY = -textRadius - ((s.lines.length - 1) * stepY) / 2;
 
-        lines.forEach((line, idx) => {
-          const isHighlight = line.includes('50%') || line.includes('10%') || line.includes('15 000') || line.includes('10 000') || line.includes('ПОДАРОК');
-          ctx.font = isHighlight
-            ? '900 18px Montserrat, sans-serif'
-            : '700 14px Montserrat, sans-serif';
-          ctx.fillStyle = isHighlight ? s.subColor : s.color;
-          ctx.fillText(line, 0, startY + idx * lineHeight);
+        s.lines.forEach((line, idx) => {
+          const isBig = line.includes('50%') || line.includes('10%') || line.includes('15 000') || line.includes('10 000');
+          const isGift = line.includes('ПОДАРОК');
+          ctx.font = isBig
+            ? '900 22px Montserrat, sans-serif'
+            : isGift
+              ? '900 15px Montserrat, sans-serif'
+              : '700 13.5px Montserrat, sans-serif';
+          ctx.fillStyle = (isBig || isGift) ? s.accent : s.color;
+          ctx.fillText(line, 0, startY + idx * stepY);
         });
 
         ctx.font = '18px sans-serif';
@@ -597,8 +349,8 @@
     }
 
     function pickWeighted() {
-      const sum = CONFIG.sectors.reduce((acc, item) => acc + item.weight, 0);
-      let rnd = Math.random() * sum;
+      const total = CONFIG.sectors.reduce((sum, item) => sum + item.weight, 0);
+      let rnd = Math.random() * total;
       for (let i = 0; i < count; i++) {
         if (rnd < CONFIG.sectors[i].weight) return i;
         rnd -= CONFIG.sectors[i].weight;
@@ -616,21 +368,16 @@
       return current + Math.PI * 2 * 6 + delta;
     }
 
-    function easeOut(t) {
+    function easeOutQuart(t) {
       return 1 - Math.pow(1 - t, 4);
     }
 
-    function openWhatsApp(text) {
-      const url = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank');
+    function openResult(sector) {
+      prizeText.textContent = sector.prizeFull;
+      resultModal.classList.add('open');
     }
 
-    function showModal(sector) {
-      modalPrizeText.textContent = sector.prizeFull;
-      winModal.classList.add('open');
-    }
-
-    function spinWheel() {
+    function startSpin() {
       if (spinning) return;
 
       if (CONFIG.oneSpinPerBrowser) {
@@ -638,18 +385,18 @@
         if (saved) {
           try {
             const parsed = JSON.parse(saved);
-            wonSector = CONFIG.sectors.find(x => x.id === parsed.id) || CONFIG.sectors[0];
-            showModal(wonSector);
+            wonPrize = CONFIG.sectors.find(x => x.id === parsed.id) || CONFIG.sectors[0];
+            openResult(wonPrize);
             return;
           } catch (_) {}
         }
       }
 
       spinning = true;
-      spinBtn.disabled = true;
+      spinHotspot.disabled = true;
 
       const idx = pickWeighted();
-      wonSector = CONFIG.sectors[idx];
+      wonPrize = CONFIG.sectors[idx];
 
       const startAngle = angle;
       const endAngle = calcTargetAngle(idx, startAngle);
@@ -658,60 +405,39 @@
 
       function frame(now) {
         const p = Math.min((now - t0) / duration, 1);
-        angle = startAngle + (endAngle - startAngle) * easeOut(p);
+        angle = startAngle + (endAngle - startAngle) * easeOutQuart(p);
         drawWheel(angle);
-
-        const norm = (((-angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const curSec = Math.floor(norm / stepArc);
-        if (curSec !== lastTickSector) {
-          lastTickSector = curSec;
-          pointerEl.classList.add('tick');
-          setTimeout(() => pointerEl.classList.remove('tick'), 65);
-        }
 
         if (p < 1) {
           requestAnimationFrame(frame);
         } else {
           spinning = false;
-          spinBtn.disabled = false;
+          spinHotspot.disabled = false;
           if (CONFIG.oneSpinPerBrowser) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: wonSector.id }));
-            spinBtn.textContent = 'МОЙ ПРИЗ';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: wonPrize.id }));
           }
-          setTimeout(() => showModal(wonSector), 350);
+          setTimeout(() => openResult(wonPrize), 350);
         }
       }
 
       requestAnimationFrame(frame);
     }
 
-    spinBtn.addEventListener('click', spinWheel);
-    closeModal.addEventListener('click', () => winModal.classList.remove('open'));
-    winModal.addEventListener('click', (e) => {
-      if (e.target === winModal) winModal.classList.remove('open');
+    spinHotspot.addEventListener('click', startSpin);
+    canvas.addEventListener('click', startSpin);
+
+    closeModal.addEventListener('click', () => resultModal.classList.remove('open'));
+    resultModal.addEventListener('click', (e) => {
+      if (e.target === resultModal) resultModal.classList.remove('open');
     });
 
-    modalWaBtn.addEventListener('click', () => {
-      const prize = wonSector ? wonSector.prizeFull : 'Приз с колеса';
-      openWhatsApp(`Здравствуйте! Выиграл в колесе студии «Изобилие»: ${prize}`);
+    waClaimBtn.addEventListener('click', () => {
+      const prize = wonPrize ? wonPrize.prizeFull : 'Приз с колеса подарков';
+      const msg = `Здравствуйте! Хочу забрать приз с колеса подарков: ${prize}`;
+      window.open(`https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
-    createBulbs();
     drawWheel(0);
-
-    if (CONFIG.oneSpinPerBrowser) {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          const found = CONFIG.sectors.find(x => x.id === parsed.id);
-          if (found) {
-            wonSector = found;
-            spinBtn.textContent = 'МОЙ ПРИЗ';
-          }
-        } catch (_) {}
-      }
-    }
   </script>
 </body>
 </html>
