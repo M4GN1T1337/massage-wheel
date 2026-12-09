@@ -17,47 +17,36 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
       min-height: 100dvh;
-      background: #170329;
+      background: #2b0947;
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      align-items: flex-start;
+      overflow-x: hidden;
     }
 
-    /* Строгое соотношение сторон постера 462x1000 — без растягивания в овал */
+    /* Во всю ширину экрана без чёрных полос по бокам */
     .poster-frame {
       position: relative;
-      height: 100dvh;
-      max-height: 100dvh;
+      width: 100%;
+      min-height: 100dvh;
       aspect-ratio: 462 / 1000;
-      max-width: 100vw;
       background-color: #2b0947;
       background-image: url('./poster.jpg');
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
       overflow: hidden;
     }
 
-    @media (max-aspect-ratio: 462 / 1000) {
-      .poster-frame {
-        width: 100vw;
-        height: auto;
-        max-height: 100dvh;
-      }
-    }
-
-    /* Квадратный блок колеса, полностью перекрывающий фоновое колесо на картинке */
+    /* Колесо приподнято вверх и выровнено по фоновому колесу */
     .wheel-wrapper {
       position: absolute;
       left: 50%;
-      top: 52.35%;
+      top: 50.8%;
       transform: translate(-50%, -50%);
-      width: 81.5%;
+      width: 85.5%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       z-index: 10;
@@ -75,14 +64,14 @@
       cursor: pointer;
     }
 
-    /* Зона нажатия поверх кнопки «КРУТИТЬ КОЛЕСО» на картинке */
+    /* Зона нажатия поверх кнопки «КРУТИТЬ КОЛЕСО» */
     .spin-trigger {
       position: absolute;
       left: 50%;
       top: 72.65%;
       transform: translate(-50%, -50%);
-      width: 58%;
-      height: 5.4%;
+      width: 60%;
+      height: 5.5%;
       border-radius: 999px;
       border: none;
       background: transparent;
@@ -286,11 +275,10 @@
     const prizeText = document.getElementById('prizeText');
     const waClaimBtn = document.getElementById('waClaimBtn');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v1';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v2';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
-    // Угол поворота самого диска секторов (0 = сектор 0 вверху под стрелкой)
     let discAngle = 0;
     let spinning = false;
     let wonPrize = null;
@@ -301,8 +289,6 @@
 
       if (type === 'giftGold') {
         ctx.fillStyle = '#ffd966';
-        ctx.strokeStyle = '#ffec9e';
-        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.roundRect(-17, -7, 34, 24, 3);
         ctx.fill();
@@ -386,7 +372,6 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Внешний золотой обод с градиентом и объемом
       const rimGrad = ctx.createRadialGradient(cx, cy, rimInnerR * 0.85, cx, cy, outerR);
       rimGrad.addColorStop(0.0, '#7c4c05');
       rimGrad.addColorStop(0.2, '#f8dc81');
@@ -402,7 +387,6 @@
       ctx.strokeStyle = '#f6cf63';
       ctx.stroke();
 
-      // 2. Вращающийся диск с 6 секторами
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(rotation);
@@ -436,14 +420,12 @@
         ctx.strokeStyle = '#e7b438';
         ctx.stroke();
 
-        // Подписи и иконка внутри сектора
         const midAngle = a0 + stepArc / 2;
         ctx.save();
         ctx.rotate(midAngle + Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        // Текст ближе к внешнему краю сектора
         const textBaseY = -discR * 0.67;
         const lineGap = 28;
         const totalTextH = (s.lines.length - 1) * lineGap;
@@ -455,7 +437,6 @@
           ctx.fillText(ln.text, 0, firstLineY + idx * lineGap);
         });
 
-        // Иконка ближе к центру сектора
         drawSectorIcon(s.iconType, 0, -discR * 0.36);
 
         ctx.restore();
@@ -463,14 +444,12 @@
 
       ctx.restore();
 
-      // Тонкое золотое кольцо между секторами и ободом
       ctx.beginPath();
       ctx.arc(cx, cy, discR, 0, Math.PI * 2);
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#f2c349';
       ctx.stroke();
 
-      // 3. Неподвижные лампочки по золотому ободу
       const bulbCount = 24;
       const bulbR = (outerR + rimInnerR) / 2;
       for (let b = 0; b < bulbCount; b++) {
@@ -488,7 +467,6 @@
         ctx.restore();
       }
 
-      // 4. Неподвижный центральный золотой медальон с лотосом
       const hubGrad = ctx.createRadialGradient(cx - 14, cy - 16, 6, cx, cy, hubR);
       hubGrad.addColorStop(0, '#fff7c7');
       hubGrad.addColorStop(0.55, '#e2ab2f');
@@ -502,11 +480,9 @@
       ctx.strokeStyle = '#3b0c5e';
       ctx.stroke();
 
-      // Лотос в центре
       ctx.save();
       ctx.translate(cx, cy + 2);
       ctx.strokeStyle = '#2d0748';
-      ctx.fillStyle = '#2d0748';
       ctx.lineWidth = 2.6;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -524,7 +500,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 5. Неподвижный верхний указатель-капля со звездой
       const pinTopY = cy - outerR - 14;
       const pinTipY = cy - discR + 8;
 
@@ -545,7 +520,6 @@
       ctx.strokeStyle = '#3b0c5e';
       ctx.stroke();
 
-      // Фиолетовая звезда внутри указателя
       const starCy = pinTopY + 21;
       ctx.fillStyle = '#3b0c5e';
       ctx.beginPath();
