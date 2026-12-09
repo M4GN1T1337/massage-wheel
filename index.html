@@ -289,8 +289,8 @@
           weight: 18,
           theme: 'cream',
           lines: [
-            { text: 'Сертификат', size: 24, weight: 800, color: '#24073d' },
-            { text: '15 000', size: 40, weight: 900, color: '#450c72' }
+            { text: 'Сертификат', size: 30, weight: 800, color: '#24073d' },
+            { text: '15 000', size: 48, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -299,9 +299,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж лица', size: 23, weight: 800, color: '#ffffff' },
-            { text: '20 минут', size: 23, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 23, weight: 900, color: '#ffd868' }
+            { text: 'Массаж лица', size: 28, weight: 800, color: '#ffffff' },
+            { text: '20 минут', size: 28, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 27, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -310,10 +310,10 @@
           weight: 10,
           theme: 'cream',
           lines: [
-            { text: 'Общий массаж', size: 21, weight: 800, color: '#24073d' },
-            { text: '2 часа', size: 21, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
-            { text: '50%', size: 42, weight: 900, color: '#450c72' }
+            { text: 'Общий массаж', size: 25, weight: 800, color: '#24073d' },
+            { text: '2 часа', size: 26, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 26, weight: 900, color: '#24073d' },
+            { text: '50%', size: 50, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -322,9 +322,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж головы', size: 21, weight: 800, color: '#ffffff' },
-            { text: '15 минут', size: 21, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 22, weight: 900, color: '#ffd868' }
+            { text: 'Массаж головы', size: 25, weight: 800, color: '#ffffff' },
+            { text: '15 минут', size: 26, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 27, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -333,9 +333,9 @@
           weight: 20,
           theme: 'cream',
           lines: [
-            { text: 'Массаж спины', size: 21, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
-            { text: '10%', size: 42, weight: 900, color: '#450c72' }
+            { text: 'Массаж спины', size: 26, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 26, weight: 900, color: '#24073d' },
+            { text: '10%', size: 50, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -344,8 +344,8 @@
           weight: 18,
           theme: 'purple',
           lines: [
-            { text: 'Сертификат', size: 24, weight: 800, color: '#ffffff' },
-            { text: '10 000', size: 40, weight: 900, color: '#ffd868' }
+            { text: 'Сертификат', size: 30, weight: 800, color: '#ffffff' },
+            { text: '10 000', size: 48, weight: 900, color: '#ffd868' }
           ]
         }
       ]
@@ -368,7 +368,7 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v3';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v5';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -381,6 +381,62 @@
       window.open(url, '_blank');
     }
 
+    function drawCenterLotus(cx, cy, hubR) {
+      ctx.save();
+      ctx.translate(cx, cy + hubR * 0.08);
+      const s = hubR / 70;
+      ctx.scale(s, s);
+
+      ctx.fillStyle = '#26063d';
+      ctx.strokeStyle = '#26063d';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.bezierCurveTo(10, -18, 11, -2, 0, 12);
+      ctx.bezierCurveTo(-11, -2, -10, -18, 0, -34);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-4, 12);
+      ctx.bezierCurveTo(-22, 4, -25, -14, -15, -24);
+      ctx.bezierCurveTo(-9, -14, -6, -2, -2, 12);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(4, 12);
+      ctx.bezierCurveTo(22, 4, 25, -14, 15, -24);
+      ctx.bezierCurveTo(9, -14, 6, -2, 2, 12);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-5, 15);
+      ctx.bezierCurveTo(-24, 18, -38, 10, -44, -3);
+      ctx.bezierCurveTo(-30, -2, -16, 4, -4, 14);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(5, 15);
+      ctx.bezierCurveTo(24, 18, 38, 10, 44, -3);
+      ctx.bezierCurveTo(30, -2, 16, 4, 4, 14);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-36, 10);
+      ctx.quadraticCurveTo(0, 29, 36, 10);
+      ctx.quadraticCurveTo(0, 21, -36, 10);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(-22, -26, 2.3, 0, Math.PI * 2);
+      ctx.arc(22, -26, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     function drawScene(rotation) {
       const w = canvas.width;
       const h = canvas.height;
@@ -390,7 +446,7 @@
       const outerR = w * 0.478;
       const rimInnerR = w * 0.415;
       const discR = w * 0.408;
-      const hubR = w * 0.088;
+      const hubR = w * 0.118;
 
       ctx.clearRect(0, 0, w, h);
 
@@ -442,15 +498,15 @@
         ctx.strokeStyle = '#e7b438';
         ctx.stroke();
 
-        // Только текст призов/скидок по центру сектора без лишних значков
+        // Крупные надписи призов и скидок в секторе
         const midAngle = a0 + stepArc / 2;
         ctx.save();
         ctx.rotate(midAngle + Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const textBaseY = -discR * 0.56;
-        const lineGap = 31;
+        const textBaseY = -discR * 0.58;
+        const lineGap = 37;
         const totalTextH = (s.lines.length - 1) * lineGap;
         const firstLineY = textBaseY - totalTextH / 2;
 
@@ -488,38 +544,36 @@
         ctx.restore();
       }
 
-      const hubGrad = ctx.createRadialGradient(cx - 14, cy - 16, 6, cx, cy, hubR);
-      hubGrad.addColorStop(0, '#fff7c7');
-      hubGrad.addColorStop(0.55, '#e2ab2f');
-      hubGrad.addColorStop(1, '#7c4c05');
+      const outerHubGrad = ctx.createLinearGradient(cx - hubR, cy - hubR, cx + hubR, cy + hubR);
+      outerHubGrad.addColorStop(0.0, '#fff7c7');
+      outerHubGrad.addColorStop(0.35, '#e8b538');
+      outerHubGrad.addColorStop(0.7, '#9c6408');
+      outerHubGrad.addColorStop(1.0, '#f9dc82');
 
       ctx.beginPath();
       ctx.arc(cx, cy, hubR, 0, Math.PI * 2);
-      ctx.fillStyle = hubGrad;
+      ctx.fillStyle = outerHubGrad;
       ctx.fill();
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = '#3b0c5e';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#4a1270';
       ctx.stroke();
 
-      ctx.save();
-      ctx.translate(cx, cy + 2);
-      ctx.strokeStyle = '#2d0748';
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
+      const innerHubR = hubR * 0.87;
+      const innerHubGrad = ctx.createRadialGradient(cx - hubR * 0.25, cy - hubR * 0.3, hubR * 0.08, cx, cy, innerHubR);
+      innerHubGrad.addColorStop(0.0, '#fff2b0');
+      innerHubGrad.addColorStop(0.45, '#e8b335');
+      innerHubGrad.addColorStop(0.85, '#b87c11');
+      innerHubGrad.addColorStop(1.0, '#784904');
+
       ctx.beginPath();
-      ctx.moveTo(0, -16);
-      ctx.quadraticCurveTo(9, -4, 0, 8);
-      ctx.quadraticCurveTo(-9, -4, 0, -16);
-      ctx.moveTo(-12, -10);
-      ctx.quadraticCurveTo(-4, -2, -2, 8);
-      ctx.moveTo(12, -10);
-      ctx.quadraticCurveTo(4, -2, 2, 8);
-      ctx.moveTo(-22, -2);
-      ctx.quadraticCurveTo(-10, 4, -4, 9);
-      ctx.moveTo(22, -2);
-      ctx.quadraticCurveTo(10, 4, 4, 9);
+      ctx.arc(cx, cy, innerHubR, 0, Math.PI * 2);
+      ctx.fillStyle = innerHubGrad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#7e4e06';
       ctx.stroke();
-      ctx.restore();
+
+      drawCenterLotus(cx, cy, hubR);
 
       const pinTopY = cy - outerR - 14;
       const pinTipY = cy - discR + 8;
