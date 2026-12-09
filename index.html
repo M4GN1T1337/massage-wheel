@@ -288,10 +288,9 @@
           prizeFull: 'Сертификат 15 000',
           weight: 18,
           theme: 'cream',
-          iconType: 'massageTable',
           lines: [
-            { text: 'Сертификат', size: 23, weight: 800, color: '#24073d' },
-            { text: '15 000', size: 37, weight: 900, color: '#450c72' }
+            { text: 'Сертификат', size: 24, weight: 800, color: '#24073d' },
+            { text: '15 000', size: 40, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -299,11 +298,10 @@
           prizeFull: 'Массаж лица 20 минут в подарок',
           weight: 22,
           theme: 'purple',
-          iconType: 'giftGold',
           lines: [
-            { text: 'Массаж лица', size: 22, weight: 800, color: '#ffffff' },
-            { text: '20 минут', size: 22, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 22, weight: 900, color: '#ffd868' }
+            { text: 'Массаж лица', size: 23, weight: 800, color: '#ffffff' },
+            { text: '20 минут', size: 23, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 23, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -311,12 +309,11 @@
           prizeFull: 'Общий массаж 2 часа — скидка 50%',
           weight: 10,
           theme: 'cream',
-          iconType: 'clock',
           lines: [
-            { text: 'Общий массаж', size: 20, weight: 800, color: '#24073d' },
-            { text: '2 часа', size: 20, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 21, weight: 900, color: '#24073d' },
-            { text: '50%', size: 40, weight: 900, color: '#450c72' }
+            { text: 'Общий массаж', size: 21, weight: 800, color: '#24073d' },
+            { text: '2 часа', size: 21, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
+            { text: '50%', size: 42, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -324,11 +321,10 @@
           prizeFull: 'Массаж головы 15 минут в подарок',
           weight: 22,
           theme: 'purple',
-          iconType: 'giftGold',
           lines: [
-            { text: 'Массаж головы', size: 20, weight: 800, color: '#ffffff' },
-            { text: '15 минут', size: 20, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 21, weight: 900, color: '#ffd868' }
+            { text: 'Массаж головы', size: 21, weight: 800, color: '#ffffff' },
+            { text: '15 минут', size: 21, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 22, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -336,11 +332,10 @@
           prizeFull: 'Массаж спины — скидка 10%',
           weight: 20,
           theme: 'cream',
-          iconType: 'backSilhouette',
           lines: [
-            { text: 'Массаж спины', size: 20, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 21, weight: 900, color: '#24073d' },
-            { text: '10%', size: 40, weight: 900, color: '#450c72' }
+            { text: 'Массаж спины', size: 21, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
+            { text: '10%', size: 42, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -348,10 +343,9 @@
           prizeFull: 'Сертификат 10 000',
           weight: 18,
           theme: 'purple',
-          iconType: 'cups',
           lines: [
-            { text: 'Сертификат', size: 23, weight: 800, color: '#ffffff' },
-            { text: '10 000', size: 37, weight: 900, color: '#ffd868' }
+            { text: 'Сертификат', size: 24, weight: 800, color: '#ffffff' },
+            { text: '10 000', size: 40, weight: 900, color: '#ffd868' }
           ]
         }
       ]
@@ -374,7 +368,7 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v2';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v3';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -385,82 +379,6 @@
     function openWhatsAppWithMessage(message) {
       const url = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank');
-    }
-
-    function drawSectorIcon(type, x, y) {
-      ctx.save();
-      ctx.translate(x, y);
-
-      if (type === 'giftGold') {
-        ctx.fillStyle = '#ffd966';
-        ctx.beginPath();
-        ctx.roundRect(-17, -7, 34, 24, 3);
-        ctx.fill();
-        ctx.fillStyle = '#ffea85';
-        ctx.beginPath();
-        ctx.roundRect(-20, -14, 40, 8, 2);
-        ctx.fill();
-        ctx.fillStyle = '#5a168a';
-        ctx.fillRect(-3, -14, 6, 31);
-        ctx.strokeStyle = '#ffd966';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(0, -14);
-        ctx.bezierCurveTo(-11, -25, -18, -15, 0, -14);
-        ctx.moveTo(0, -14);
-        ctx.bezierCurveTo(11, -25, 18, -15, 0, -14);
-        ctx.stroke();
-      } else if (type === 'massageTable') {
-        ctx.strokeStyle = '#24073d';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.arc(4, -10, 5.5, 0, Math.PI * 2);
-        ctx.moveTo(-18, 6);
-        ctx.lineTo(18, 6);
-        ctx.moveTo(-14, 6);
-        ctx.quadraticCurveTo(-4, -3, 14, 2);
-        ctx.stroke();
-      } else if (type === 'clock') {
-        ctx.strokeStyle = '#24073d';
-        ctx.lineWidth = 3.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 15, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -8);
-        ctx.moveTo(0, 0);
-        ctx.lineTo(8, 0);
-        ctx.stroke();
-      } else if (type === 'backSilhouette') {
-        ctx.strokeStyle = '#24073d';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(0, -10, 6.5, 0, Math.PI * 2);
-        ctx.moveTo(-18, 12);
-        ctx.quadraticCurveTo(-15, 0, -6.5, -2);
-        ctx.moveTo(18, 12);
-        ctx.quadraticCurveTo(15, 0, 6.5, -2);
-        ctx.stroke();
-      } else if (type === 'cups') {
-        ctx.fillStyle = 'rgba(235, 195, 255, 0.35)';
-        ctx.strokeStyle = '#f3d2ff';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.ellipse(-9, 2, 9, 12, -0.15, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(9, 6, 8, 10, 0.15, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      ctx.restore();
     }
 
     function drawScene(rotation) {
@@ -524,14 +442,15 @@
         ctx.strokeStyle = '#e7b438';
         ctx.stroke();
 
+        // Только текст призов/скидок по центру сектора без лишних значков
         const midAngle = a0 + stepArc / 2;
         ctx.save();
         ctx.rotate(midAngle + Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const textBaseY = -discR * 0.67;
-        const lineGap = 28;
+        const textBaseY = -discR * 0.56;
+        const lineGap = 31;
         const totalTextH = (s.lines.length - 1) * lineGap;
         const firstLineY = textBaseY - totalTextH / 2;
 
@@ -540,8 +459,6 @@
           ctx.fillStyle = ln.color;
           ctx.fillText(ln.text, 0, firstLineY + idx * lineGap);
         });
-
-        drawSectorIcon(s.iconType, 0, -discR * 0.36);
 
         ctx.restore();
       }
@@ -726,7 +643,6 @@
       openWhatsAppWithMessage(`Здравствуйте! Хочу забрать приз с колеса подарков: ${prize}`);
     });
 
-    // Открытие окна записи по нажатию на полосу «Запись заранее через WhatsApp»
     bookingHotspot.addEventListener('click', () => {
       bookingError.textContent = '';
       bookingModal.classList.add('open');
