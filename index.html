@@ -26,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* Контейнер с самой картинкой в качестве основы */
     .poster-stage {
       position: relative;
       width: 100%;
@@ -41,38 +40,38 @@
       overflow: hidden;
     }
 
-    /* Живое колесо поверх области колеса на картинке */
-    .wheel-overlay {
+    /* Вращающийся диск строго в границах внутреннего круга колеса на постере */
+    .wheel-rotator {
       position: absolute;
       left: 50%;
-      top: 52.3%;
+      top: 52.35%;
       transform: translate(-50%, -50%);
-      width: 56.5%;
+      width: 49.4%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
     }
 
-    canvas#spinCanvas {
+    canvas#wheelCanvas {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
       display: block;
       cursor: pointer;
     }
 
-    /* Центральный золотой медальон поверх центра колеса */
-    .hub-cap {
+    /* Неподвижный центральный медальон с лотосом */
+    .fixed-hub {
       position: absolute;
-      width: 21%;
-      height: 21%;
+      left: 50%;
+      top: 52.35%;
+      transform: translate(-50%, -50%);
+      width: 14.2%;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fff6ca 0%, #e5b23c 55%, #8c5908 100%);
       border: 2.5px solid #3c125e;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -80,14 +79,27 @@
       z-index: 12;
     }
 
-    /* Невидимая/точная кликабельная зона поверх кнопки «КРУТИТЬ КОЛЕСО» */
+    /* Неподвижный верхний указатель-капля */
+    .fixed-pointer {
+      position: absolute;
+      left: 50%;
+      top: 36.2%;
+      transform: translate(-50%, -50%);
+      width: 8.2%;
+      height: 5.2%;
+      z-index: 13;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Зона нажатия поверх кнопки «КРУТИТЬ КОЛЕСО» */
     .spin-hotspot {
       position: absolute;
       left: 50%;
-      top: 72.6%;
+      top: 72.55%;
       transform: translate(-50%, -50%);
-      width: 58%;
-      height: 5.4%;
+      width: 56%;
+      height: 5.2%;
       border-radius: 999px;
       background: transparent;
       border: none;
@@ -96,10 +108,10 @@
     }
 
     .spin-hotspot:active {
-      background: rgba(255, 232, 140, 0.16);
+      background: rgba(255, 232, 140, 0.18);
     }
 
-    /* Модальное окно выигрыша с переходом в WhatsApp */
+    /* Модальное окно выигрыша */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -188,13 +200,26 @@
 </head>
 <body>
   <div class="poster-stage" id="posterStage">
-    <div class="wheel-overlay" id="wheelOverlay">
-      <canvas id="spinCanvas" width="520" height="520"></canvas>
-      <div class="hub-cap">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="#3a0d5c">
-          <path d="M16 4C13.5 9 13.5 14 16 18.5C18.5 14 18.5 9 16 4ZM9 9.5C8 14.5 10.2 18.5 15 21.2C13.4 16.5 11.8 12.8 9 9.5ZM23 9.5C20.2 12.8 18.6 16.5 17 21.2C21.8 18.5 24 14.5 23 9.5ZM5.5 16C6.8 20.5 10.5 23.2 15.6 23.8C12.5 20.6 9.2 18 5.5 16ZM26.5 16C22.8 18 19.5 20.6 16.4 23.8C21.5 23.2 25.2 20.5 26.5 16Z"/>
-        </svg>
-      </div>
+    <svg class="fixed-pointer" viewBox="0 0 42 52" fill="none">
+      <defs>
+        <linearGradient id="ptrGold" x1="0" y1="0" x2="42" y2="52" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFF5C4"/>
+          <stop offset="50%" stop-color="#E5B035"/>
+          <stop offset="100%" stop-color="#8A5606"/>
+        </linearGradient>
+      </defs>
+      <path d="M21 50C21 50 39 30 39 18C39 8.61116 30.9411 1 21 1C11.0589 1 3 8.61116 3 18C3 30 21 50 21 50Z" fill="url(#ptrGold)" stroke="#340b52" stroke-width="2.2"/>
+      <circle cx="21" cy="17.5" r="6.5" fill="#340b52"/>
+    </svg>
+
+    <div class="wheel-rotator">
+      <canvas id="wheelCanvas" width="520" height="520"></canvas>
+    </div>
+
+    <div class="fixed-hub">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="#3a0d5c">
+        <path d="M16 4C13.5 9 13.5 14 16 18.5C18.5 14 18.5 9 16 4ZM9 9.5C8 14.5 10.2 18.5 15 21.2C13.4 16.5 11.8 12.8 9 9.5ZM23 9.5C20.2 12.8 18.6 16.5 17 21.2C21.8 18.5 24 14.5 23 9.5ZM5.5 16C6.8 20.5 10.5 23.2 15.6 23.8C12.5 20.6 9.2 18 5.5 16ZM26.5 16C22.8 18 19.5 20.6 16.4 23.8C21.5 23.2 25.2 20.5 26.5 16Z"/>
+      </svg>
     </div>
 
     <button class="spin-hotspot" id="spinHotspot" aria-label="Крутить колесо"></button>
@@ -278,7 +303,7 @@
       ]
     };
 
-    const canvas = document.getElementById('spinCanvas');
+    const canvas = document.getElementById('wheelCanvas');
     const ctx = canvas.getContext('2d');
     const spinHotspot = document.getElementById('spinHotspot');
     const resultModal = document.getElementById('resultModal');
@@ -286,7 +311,7 @@
     const prizeText = document.getElementById('prizeText');
     const waClaimBtn = document.getElementById('waClaimBtn');
 
-    const STORAGE_KEY = 'massage_poster_wheel_v1';
+    const STORAGE_KEY = 'massage_poster_wheel_v2';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -325,7 +350,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const textRadius = r * 0.66;
+        const textRadius = r * 0.65;
         const stepY = 20;
         const startY = -textRadius - ((s.lines.length - 1) * stepY) / 2;
 
