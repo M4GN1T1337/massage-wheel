@@ -32,8 +32,11 @@
       width: 100%;
       min-height: 100dvh;
       aspect-ratio: 462 / 1000;
-      background-color: #2b0947;
-      background-image: url('./poster.jpg');
+      background:
+        radial-gradient(circle at 50% 35%, #5b188d 0%, #3a0b61 48%, #22043c 100%);
+      background-image:
+        url('./poster.jpg'),
+        radial-gradient(circle at 50% 35%, #5b188d 0%, #3a0b61 48%, #22043c 100%);
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
@@ -102,7 +105,7 @@
       background: rgba(255, 232, 130, 0.18);
     }
 
-    /* Модальное окно (выигрыш / запись через WhatsApp) */
+    /* Модальные окна (выигрыш / запись через WhatsApp) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -236,14 +239,35 @@
     <button class="booking-hotspot" id="bookingHotspot" aria-label="Запись заранее через WhatsApp"></button>
   </div>
 
-  <!-- Модальное окно выигрыша -->
+  <!-- Модальное окно выигрыша с вводом имени и номера телефона -->
   <div class="modal-backdrop" id="resultModal">
     <div class="modal-card">
       <button class="modal-close" id="closeResultModal" aria-label="Закрыть">&times;</button>
       <div class="modal-badge">Поздравляем!</div>
       <h2 class="modal-title">Ваш подарок готов</h2>
       <div class="modal-prize" id="prizeText">Сертификат 15 000</div>
-      <button class="modal-wa-btn" id="waClaimBtn">Забрать приз в WhatsApp</button>
+      <form id="prizeClaimForm">
+        <div class="form-fields">
+          <input
+            type="text"
+            class="form-input"
+            id="winnerName"
+            placeholder="Ваше имя"
+            autocomplete="name"
+            required
+          />
+          <input
+            type="tel"
+            class="form-input"
+            id="winnerPhone"
+            placeholder="Номер телефона (например, +7 701...)"
+            autocomplete="tel"
+            required
+          />
+          <div class="form-error" id="prizeError"></div>
+        </div>
+        <button type="submit" class="modal-wa-btn" id="waClaimBtn">Забрать приз в WhatsApp</button>
+      </form>
     </div>
   </div>
 
@@ -289,8 +313,8 @@
           weight: 18,
           theme: 'cream',
           lines: [
-            { text: 'Сертификат', size: 30, weight: 800, color: '#24073d' },
-            { text: '15 000', size: 48, weight: 900, color: '#450c72' }
+            { text: 'Сертификат', size: 28, weight: 800, color: '#24073d' },
+            { text: '15 000', size: 46, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -299,9 +323,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж лица', size: 28, weight: 800, color: '#ffffff' },
-            { text: '20 минут', size: 28, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 27, weight: 900, color: '#ffd868' }
+            { text: 'Массаж лица', size: 24, weight: 800, color: '#ffffff' },
+            { text: '20 минут', size: 24, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 24, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -310,10 +334,10 @@
           weight: 10,
           theme: 'cream',
           lines: [
-            { text: 'Общий массаж', size: 25, weight: 800, color: '#24073d' },
-            { text: '2 часа', size: 26, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 26, weight: 900, color: '#24073d' },
-            { text: '50%', size: 50, weight: 900, color: '#450c72' }
+            { text: 'Общий массаж', size: 21, weight: 800, color: '#24073d' },
+            { text: '2 часа', size: 22, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
+            { text: '50%', size: 44, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -322,9 +346,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж головы', size: 25, weight: 800, color: '#ffffff' },
-            { text: '15 минут', size: 26, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 27, weight: 900, color: '#ffd868' }
+            { text: 'Массаж головы', size: 22, weight: 800, color: '#ffffff' },
+            { text: '15 минут', size: 23, weight: 800, color: '#ffffff' },
+            { text: 'В ПОДАРОК', size: 24, weight: 900, color: '#ffd868' }
           ]
         },
         {
@@ -333,9 +357,9 @@
           weight: 20,
           theme: 'cream',
           lines: [
-            { text: 'Массаж спины', size: 26, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 26, weight: 900, color: '#24073d' },
-            { text: '10%', size: 50, weight: 900, color: '#450c72' }
+            { text: 'Массаж спины', size: 22, weight: 800, color: '#24073d' },
+            { text: 'СКИДКА', size: 23, weight: 900, color: '#24073d' },
+            { text: '10%', size: 44, weight: 900, color: '#450c72' }
           ]
         },
         {
@@ -344,8 +368,8 @@
           weight: 18,
           theme: 'purple',
           lines: [
-            { text: 'Сертификат', size: 30, weight: 800, color: '#ffffff' },
-            { text: '10 000', size: 48, weight: 900, color: '#ffd868' }
+            { text: 'Сертификат', size: 28, weight: 800, color: '#ffffff' },
+            { text: '10 000', size: 46, weight: 900, color: '#ffd868' }
           ]
         }
       ]
@@ -359,7 +383,10 @@
     const resultModal = document.getElementById('resultModal');
     const closeResultModal = document.getElementById('closeResultModal');
     const prizeText = document.getElementById('prizeText');
-    const waClaimBtn = document.getElementById('waClaimBtn');
+    const prizeClaimForm = document.getElementById('prizeClaimForm');
+    const winnerNameInput = document.getElementById('winnerName');
+    const winnerPhoneInput = document.getElementById('winnerPhone');
+    const prizeError = document.getElementById('prizeError');
 
     const bookingModal = document.getElementById('bookingModal');
     const closeBookingModal = document.getElementById('closeBookingModal');
@@ -368,7 +395,7 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v5';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v7';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -393,12 +420,14 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
+      // Центральный лепесток лотоса
       ctx.beginPath();
-      ctx.moveTo(0, -34);
+      ctx.moveTo(0, -35);
       ctx.bezierCurveTo(10, -18, 11, -2, 0, 12);
-      ctx.bezierCurveTo(-11, -2, -10, -18, 0, -34);
+      ctx.bezierCurveTo(-11, -2, -10, -18, 0, -35);
       ctx.fill();
 
+      // Внутренние боковые лепестки
       ctx.beginPath();
       ctx.moveTo(-4, 12);
       ctx.bezierCurveTo(-22, 4, -25, -14, -15, -24);
@@ -411,6 +440,7 @@
       ctx.bezierCurveTo(9, -14, 6, -2, 2, 12);
       ctx.fill();
 
+      // Внешние раскрытые лепестки
       ctx.beginPath();
       ctx.moveTo(-5, 15);
       ctx.bezierCurveTo(-24, 18, -38, 10, -44, -3);
@@ -423,12 +453,14 @@
       ctx.bezierCurveTo(30, -2, 16, 4, 4, 14);
       ctx.fill();
 
+      // Нижняя дуга основания чаши
       ctx.beginPath();
       ctx.moveTo(-36, 10);
       ctx.quadraticCurveTo(0, 29, 36, 10);
       ctx.quadraticCurveTo(0, 21, -36, 10);
       ctx.fill();
 
+      // Две декоративные точки над боковыми лепестками
       ctx.beginPath();
       ctx.arc(-22, -26, 2.3, 0, Math.PI * 2);
       ctx.arc(22, -26, 2.3, 0, Math.PI * 2);
@@ -498,15 +530,14 @@
         ctx.strokeStyle = '#e7b438';
         ctx.stroke();
 
-        // Крупные надписи призов и скидок в секторе
         const midAngle = a0 + stepArc / 2;
         ctx.save();
         ctx.rotate(midAngle + Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const textBaseY = -discR * 0.58;
-        const lineGap = 37;
+        const textBaseY = -discR * 0.67;
+        const lineGap = s.lines.length >= 4 ? 27 : 31;
         const totalTextH = (s.lines.length - 1) * lineGap;
         const firstLineY = textBaseY - totalTextH / 2;
 
@@ -544,6 +575,7 @@
         ctx.restore();
       }
 
+      // Внешняя золотая рамка центрального медальона
       const outerHubGrad = ctx.createLinearGradient(cx - hubR, cy - hubR, cx + hubR, cy + hubR);
       outerHubGrad.addColorStop(0.0, '#fff7c7');
       outerHubGrad.addColorStop(0.35, '#e8b538');
@@ -558,6 +590,7 @@
       ctx.strokeStyle = '#4a1270';
       ctx.stroke();
 
+      // Внутренняя золотая чаша медальона
       const innerHubR = hubR * 0.87;
       const innerHubGrad = ctx.createRadialGradient(cx - hubR * 0.25, cy - hubR * 0.3, hubR * 0.08, cx, cy, innerHubR);
       innerHubGrad.addColorStop(0.0, '#fff2b0');
@@ -575,6 +608,7 @@
 
       drawCenterLotus(cx, cy, hubR);
 
+      // Верхний указатель
       const pinTopY = cy - outerR - 14;
       const pinTipY = cy - discR + 8;
 
@@ -635,7 +669,9 @@
 
     function openResult(sector) {
       prizeText.textContent = sector.prizeFull;
+      prizeError.textContent = '';
       resultModal.classList.add('open');
+      setTimeout(() => winnerNameInput.focus(), 100);
     }
 
     function spinWheel() {
@@ -692,9 +728,21 @@
       if (e.target === resultModal) resultModal.classList.remove('open');
     });
 
-    waClaimBtn.addEventListener('click', () => {
+    prizeClaimForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = winnerNameInput.value.trim();
+      const phone = winnerPhoneInput.value.trim();
+
+      if (!name || phone.replace(/\D/g, '').length < 7) {
+        prizeError.textContent = 'Введите ваше имя и корректный номер телефона';
+        return;
+      }
+
+      prizeError.textContent = '';
       const prize = wonPrize ? wonPrize.prizeFull : 'Приз с колеса подарков';
-      openWhatsAppWithMessage(`Здравствуйте! Хочу забрать приз с колеса подарков: ${prize}`);
+      const msg = `Здравствуйте! Хочу забрать приз с колеса подарков в студии массажа «Изобилие».\nПриз: ${prize}\nИмя: ${name}\nТелефон: ${phone}`;
+      resultModal.classList.remove('open');
+      openWhatsAppWithMessage(msg);
     });
 
     bookingHotspot.addEventListener('click', () => {
