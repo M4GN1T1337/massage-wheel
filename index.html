@@ -391,13 +391,115 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v12';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v13';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
     let discAngle = 0;
     let spinning = false;
     let wonPrize = null;
+
+    /* ===== ЗВУКОВОЙ ДВИЖОК (Web Audio API) ===== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 1. Звук нажатия кнопки «КРУТИТЬ КОЛЕСО»
+    function playStartSound() {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+
+      const notes = [392.0, 523.25, 659.25]; // G4 -> C5 -> E5
+      notes.forEach((freq, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now + i * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.045 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.24);
+
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now + i * 0.045);
+        osc.stop(now + i * 0.045 + 0.26);
+      });
+    }
+
+    // 2. Щелчок трещотки при прохождении границы сектора во время вращения
+    function playTickSound(speedRatio = 1) {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+
+      const baseFreq = 680 + Math.min(speedRatio, 1) * 320;
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(170, now + 0.032);
+
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + 0.038);
+    }
+
+    // 3. Праздничный звук при выпадении приза
+    function playWinSound() {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+
+      const fanfare = [
+        { freq: 523.25, time: 0.00, dur: 0.22 }, // C5
+        { freq: 659.25, time: 0.09, dur: 0.22 }, // E5
+        { freq: 783.99, time: 0.18, dur: 0.24 }, // G5
+        { freq: 1046.5, time: 0.28, dur: 0.55 }  // C6
+      ];
+
+      fanfare.forEach((n) => {
+        const osc = ac.createOscillator();
+        const shimmer = ac.createOscillator();
+        const gain = ac.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.freq, now + n.time);
+
+        shimmer.type = 'sine';
+        shimmer.frequency.setValueAtTime(n.freq * 2, now + n.time);
+
+        gain.gain.setValueAtTime(0.0001, now + n.time);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + n.time + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.time + n.dur);
+
+        osc.connect(gain);
+        shimmer.connect(gain);
+        gain.connect(ac.destination);
+
+        osc.start(now + n.time);
+        shimmer.start(now + n.time);
+        osc.stop(now + n.time + n.dur + 0.02);
+        shimmer.stop(now + n.time + n.dur + 0.02);
+      });
+    }
 
     function openWhatsAppWithMessage(message) {
       const url = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
@@ -659,11 +761,14 @@
       prizeText.textContent = sector.prizeFull;
       prizeError.textContent = '';
       resultModal.classList.add('open');
+      playWinSound();
       setTimeout(() => winnerNameInput.focus(), 100);
     }
 
     function spinWheel() {
       if (spinning) return;
+
+      playStartSound();
 
       if (CONFIG.oneSpinPerBrowser) {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -688,10 +793,19 @@
       const duration = 4500;
       const startTime = performance.now();
 
+      // Отслеживание прохождения границ секторов для щелчков
+      let lastTickIndex = Math.floor((startAngle + stepArc / 2) / stepArc);
+
       function frame(now) {
         const p = Math.min((now - startTime) / duration, 1);
         discAngle = startAngle + (endAngle - startAngle) * easeOutQuart(p);
         drawScene(discAngle);
+
+        const currentTickIndex = Math.floor((discAngle + stepArc / 2) / stepArc);
+        if (currentTickIndex !== lastTickIndex) {
+          lastTickIndex = currentTickIndex;
+          playTickSound(1 - p);
+        }
 
         if (p < 1) {
           requestAnimationFrame(frame);
