@@ -26,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* Во всю ширину экрана без чёрных полос по бокам */
     .poster-frame {
       position: relative;
       width: 100%;
@@ -43,7 +42,6 @@
       overflow: hidden;
     }
 
-    /* Колесо приподнято вверх и выровнено по фоновому колесу */
     .wheel-wrapper {
       position: absolute;
       left: 50%;
@@ -67,7 +65,6 @@
       cursor: pointer;
     }
 
-    /* Зона нажатия поверх кнопки «КРУТИТЬ КОЛЕСО» */
     .spin-trigger {
       position: absolute;
       left: 50%;
@@ -76,17 +73,23 @@
       width: 60%;
       height: 5.5%;
       border-radius: 999px;
-      border: none;
-      background: transparent;
+      border: 2px solid #f7d674;
+      background: linear-gradient(90deg, #d79e2c 0%, #ffeb9e 50%, #cb9221 100%);
+      color: #24073d;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(13px, 3.6vw, 17px);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       z-index: 15;
     }
 
     .spin-trigger:active {
-      background: rgba(255, 232, 130, 0.18);
+      transform: translate(-50%, -50%) scale(0.98);
     }
 
-    /* Кликабельная зона поверх полосы «Запись заранее через WhatsApp» */
     .booking-hotspot {
       position: absolute;
       left: 50%;
@@ -95,17 +98,21 @@
       width: 86%;
       height: 6.2%;
       border-radius: 999px;
-      border: none;
-      background: transparent;
+      border: 2px solid #f7d674;
+      background: linear-gradient(90deg, #d79e2c 0%, #ffeb9e 50%, #cb9221 100%);
+      color: #24073d;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(12.5px, 3.4vw, 16px);
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       z-index: 16;
     }
 
     .booking-hotspot:active {
-      background: rgba(255, 232, 130, 0.18);
+      transform: translate(-50%, -50%) scale(0.98);
     }
 
-    /* Модальные окна (выигрыш / запись через WhatsApp) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -174,7 +181,7 @@
       color: #ffd868;
       font-size: 15px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .form-fields {
@@ -235,8 +242,8 @@
     <div class="wheel-wrapper" id="wheelWrapper">
       <canvas id="wheelCanvas" width="800" height="800"></canvas>
     </div>
-    <button class="spin-trigger" id="spinTrigger" aria-label="Крутить колесо"></button>
-    <button class="booking-hotspot" id="bookingHotspot" aria-label="Запись заранее через WhatsApp"></button>
+    <button class="spin-trigger" id="spinTrigger" aria-label="Крутить колесо">КРУТИТЬ КОЛЕСО</button>
+    <button class="booking-hotspot" id="bookingHotspot" aria-label="Запись заранее через WhatsApp">Запись заранее через WhatsApp</button>
   </div>
 
   <!-- Модальное окно выигрыша с вводом имени и номера телефона -->
@@ -245,7 +252,7 @@
       <button class="modal-close" id="closeResultModal" aria-label="Закрыть">&times;</button>
       <div class="modal-badge">Поздравляем!</div>
       <h2 class="modal-title">Ваш подарок готов</h2>
-      <div class="modal-prize" id="prizeText">Сертификат 15 000</div>
+      <div class="modal-prize" id="prizeText">Общий массаж — скидка 30%</div>
       <form id="prizeClaimForm">
         <div class="form-fields">
           <input
@@ -309,12 +316,13 @@
       sectors: [
         {
           id: 0,
-          prizeFull: 'Сертификат 15 000',
+          prizeFull: 'Общий массаж — скидка 30%',
           weight: 18,
           theme: 'cream',
           lines: [
-            { text: 'Сертификат', size: 28, weight: 800, color: '#24073d' },
-            { text: '15 000', size: 46, weight: 900, color: '#450c72' }
+            { text: 'Общий массаж', size: 20, weight: 700, color: '#24073d', gapAfter: 25 },
+            { text: 'СКИДКА', size: 17, weight: 800, color: '#450c72', gapAfter: 34 },
+            { text: '30%', size: 42, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
@@ -323,9 +331,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж лица', size: 24, weight: 800, color: '#ffffff' },
-            { text: '20 минут', size: 24, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 24, weight: 900, color: '#ffd868' }
+            { text: 'Массаж лица', size: 20, weight: 700, color: '#ffffff', gapAfter: 28 },
+            { text: '20 минут', size: 22, weight: 800, color: '#ffffff', gapAfter: 30 },
+            { text: 'В ПОДАРОК', size: 18, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         },
         {
@@ -334,10 +342,10 @@
           weight: 10,
           theme: 'cream',
           lines: [
-            { text: 'Общий массаж', size: 21, weight: 800, color: '#24073d' },
-            { text: '2 часа', size: 22, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 22, weight: 900, color: '#24073d' },
-            { text: '50%', size: 44, weight: 900, color: '#450c72' }
+            { text: 'Общий массаж', size: 19, weight: 700, color: '#24073d', gapAfter: 22 },
+            { text: '2 часа', size: 19, weight: 700, color: '#24073d', gapAfter: 24 },
+            { text: 'СКИДКА', size: 16, weight: 800, color: '#450c72', gapAfter: 32 },
+            { text: '50%', size: 40, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
@@ -346,9 +354,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж головы', size: 22, weight: 800, color: '#ffffff' },
-            { text: '15 минут', size: 23, weight: 800, color: '#ffffff' },
-            { text: 'В ПОДАРОК', size: 24, weight: 900, color: '#ffd868' }
+            { text: 'Массаж головы', size: 19, weight: 700, color: '#ffffff', gapAfter: 28 },
+            { text: '15 минут', size: 22, weight: 800, color: '#ffffff', gapAfter: 30 },
+            { text: 'В ПОДАРОК', size: 18, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         },
         {
@@ -357,19 +365,21 @@
           weight: 20,
           theme: 'cream',
           lines: [
-            { text: 'Массаж спины', size: 22, weight: 800, color: '#24073d' },
-            { text: 'СКИДКА', size: 23, weight: 900, color: '#24073d' },
-            { text: '10%', size: 44, weight: 900, color: '#450c72' }
+            { text: 'Массаж спины', size: 20, weight: 700, color: '#24073d', gapAfter: 25 },
+            { text: 'СКИДКА', size: 17, weight: 800, color: '#450c72', gapAfter: 34 },
+            { text: '10%', size: 42, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
           id: 5,
-          prizeFull: 'Сертификат 10 000',
+          prizeFull: 'Массаж спины и головы — скидка 10%',
           weight: 18,
           theme: 'purple',
           lines: [
-            { text: 'Сертификат', size: 28, weight: 800, color: '#ffffff' },
-            { text: '10 000', size: 46, weight: 900, color: '#ffd868' }
+            { text: 'Массаж спины', size: 19, weight: 700, color: '#ffffff', gapAfter: 21 },
+            { text: 'и головы', size: 19, weight: 700, color: '#ffffff', gapAfter: 24 },
+            { text: 'СКИДКА', size: 16, weight: 800, color: '#ffd868', gapAfter: 32 },
+            { text: '10%', size: 40, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         }
       ]
@@ -395,7 +405,7 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v7';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v10';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -420,14 +430,12 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // Центральный лепесток лотоса
       ctx.beginPath();
       ctx.moveTo(0, -35);
       ctx.bezierCurveTo(10, -18, 11, -2, 0, 12);
       ctx.bezierCurveTo(-11, -2, -10, -18, 0, -35);
       ctx.fill();
 
-      // Внутренние боковые лепестки
       ctx.beginPath();
       ctx.moveTo(-4, 12);
       ctx.bezierCurveTo(-22, 4, -25, -14, -15, -24);
@@ -440,7 +448,6 @@
       ctx.bezierCurveTo(9, -14, 6, -2, 2, 12);
       ctx.fill();
 
-      // Внешние раскрытые лепестки
       ctx.beginPath();
       ctx.moveTo(-5, 15);
       ctx.bezierCurveTo(-24, 18, -38, 10, -44, -3);
@@ -453,14 +460,12 @@
       ctx.bezierCurveTo(30, -2, 16, 4, 4, 14);
       ctx.fill();
 
-      // Нижняя дуга основания чаши
       ctx.beginPath();
       ctx.moveTo(-36, 10);
       ctx.quadraticCurveTo(0, 29, 36, 10);
       ctx.quadraticCurveTo(0, 21, -36, 10);
       ctx.fill();
 
-      // Две декоративные точки над боковыми лепестками
       ctx.beginPath();
       ctx.arc(-22, -26, 2.3, 0, Math.PI * 2);
       ctx.arc(22, -26, 2.3, 0, Math.PI * 2);
@@ -536,15 +541,15 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const textBaseY = -discR * 0.67;
-        const lineGap = s.lines.length >= 4 ? 27 : 31;
-        const totalTextH = (s.lines.length - 1) * lineGap;
-        const firstLineY = textBaseY - totalTextH / 2;
+        const totalSpan = s.lines.reduce((acc, ln) => acc + ln.gapAfter, 0);
+        const centerY = -discR * 0.67;
+        let currentY = centerY - totalSpan / 2;
 
-        s.lines.forEach((ln, idx) => {
-          ctx.font = `${ln.weight} ${ln.size}px Montserrat, sans-serif`;
+        s.lines.forEach((ln) => {
+          ctx.font = `${ln.weight} ${ln.size}px 'Montserrat', sans-serif`;
           ctx.fillStyle = ln.color;
-          ctx.fillText(ln.text, 0, firstLineY + idx * lineGap);
+          ctx.fillText(ln.text, 0, currentY);
+          currentY += ln.gapAfter;
         });
 
         ctx.restore();
@@ -575,7 +580,6 @@
         ctx.restore();
       }
 
-      // Внешняя золотая рамка центрального медальона
       const outerHubGrad = ctx.createLinearGradient(cx - hubR, cy - hubR, cx + hubR, cy + hubR);
       outerHubGrad.addColorStop(0.0, '#fff7c7');
       outerHubGrad.addColorStop(0.35, '#e8b538');
@@ -590,7 +594,6 @@
       ctx.strokeStyle = '#4a1270';
       ctx.stroke();
 
-      // Внутренняя золотая чаша медальона
       const innerHubR = hubR * 0.87;
       const innerHubGrad = ctx.createRadialGradient(cx - hubR * 0.25, cy - hubR * 0.3, hubR * 0.08, cx, cy, innerHubR);
       innerHubGrad.addColorStop(0.0, '#fff2b0');
@@ -608,7 +611,6 @@
 
       drawCenterLotus(cx, cy, hubR);
 
-      // Верхний указатель
       const pinTopY = cy - outerR - 14;
       const pinTipY = cy - discR + 8;
 
@@ -773,6 +775,11 @@
     });
 
     drawScene(0);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!spinning) drawScene(discAngle);
+      });
+    }
   </script>
 </body>
 </html>
