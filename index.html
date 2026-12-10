@@ -65,6 +65,7 @@
       cursor: pointer;
     }
 
+    /* Прозрачная кликабельная зона поверх кнопки на фоне */
     .spin-trigger {
       position: absolute;
       left: 50%;
@@ -73,23 +74,18 @@
       width: 60%;
       height: 5.5%;
       border-radius: 999px;
-      border: 2px solid #f7d674;
-      background: linear-gradient(90deg, #d79e2c 0%, #ffeb9e 50%, #cb9221 100%);
-      color: #24073d;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(13px, 3.6vw, 17px);
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      border: none;
+      background: transparent;
+      color: transparent;
       cursor: pointer;
       z-index: 15;
     }
 
     .spin-trigger:active {
-      transform: translate(-50%, -50%) scale(0.98);
+      background: rgba(255, 232, 130, 0.18);
     }
 
+    /* Прозрачная кликабельная зона поверх нижней кнопки на фоне */
     .booking-hotspot {
       position: absolute;
       left: 50%;
@@ -98,19 +94,15 @@
       width: 86%;
       height: 6.2%;
       border-radius: 999px;
-      border: 2px solid #f7d674;
-      background: linear-gradient(90deg, #d79e2c 0%, #ffeb9e 50%, #cb9221 100%);
-      color: #24073d;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(12.5px, 3.4vw, 16px);
-      font-weight: 800;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      border: none;
+      background: transparent;
+      color: transparent;
       cursor: pointer;
       z-index: 16;
     }
 
     .booking-hotspot:active {
-      transform: translate(-50%, -50%) scale(0.98);
+      background: rgba(255, 232, 130, 0.18);
     }
 
     .modal-backdrop {
@@ -242,8 +234,8 @@
     <div class="wheel-wrapper" id="wheelWrapper">
       <canvas id="wheelCanvas" width="800" height="800"></canvas>
     </div>
-    <button class="spin-trigger" id="spinTrigger" aria-label="Крутить колесо">КРУТИТЬ КОЛЕСО</button>
-    <button class="booking-hotspot" id="bookingHotspot" aria-label="Запись заранее через WhatsApp">Запись заранее через WhatsApp</button>
+    <button class="spin-trigger" id="spinTrigger" aria-label="Крутить колесо"></button>
+    <button class="booking-hotspot" id="bookingHotspot" aria-label="Запись заранее через WhatsApp"></button>
   </div>
 
   <!-- Модальное окно выигрыша с вводом имени и номера телефона -->
