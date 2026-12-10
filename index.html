@@ -65,44 +65,38 @@
       cursor: pointer;
     }
 
-    /* Прозрачная кликабельная зона поверх кнопки на фоне */
+    /* Прозрачная кликабельная зона строго поверх кнопки «КРУТИТЬ КОЛЕСО» */
     .spin-trigger {
       position: absolute;
       left: 50%;
-      top: 72.65%;
+      top: 73.2%;
       transform: translate(-50%, -50%);
-      width: 60%;
-      height: 5.5%;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: transparent;
-      cursor: pointer;
-      z-index: 15;
-    }
-
-    .spin-trigger:active {
-      background: rgba(255, 232, 130, 0.18);
-    }
-
-    /* Прозрачная кликабельная зона поверх нижней кнопки на фоне */
-    .booking-hotspot {
-      position: absolute;
-      left: 50%;
-      top: 86.4%;
-      transform: translate(-50%, -50%);
-      width: 86%;
+      width: 58%;
       height: 6.2%;
       border-radius: 999px;
       border: none;
       background: transparent;
       color: transparent;
+      outline: none;
       cursor: pointer;
-      z-index: 16;
+      z-index: 15;
     }
 
-    .booking-hotspot:active {
-      background: rgba(255, 232, 130, 0.18);
+    /* Прозрачная кликабельная зона строго поверх нижней плашки «Запись заранее через WhatsApp» */
+    .booking-hotspot {
+      position: absolute;
+      left: 50%;
+      top: 90.3%;
+      transform: translate(-50%, -50%);
+      width: 84%;
+      height: 6.8%;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: transparent;
+      outline: none;
+      cursor: pointer;
+      z-index: 16;
     }
 
     .modal-backdrop {
@@ -312,9 +306,9 @@
           weight: 18,
           theme: 'cream',
           lines: [
-            { text: 'Общий массаж', size: 20, weight: 700, color: '#24073d', gapAfter: 25 },
-            { text: 'СКИДКА', size: 17, weight: 800, color: '#450c72', gapAfter: 34 },
-            { text: '30%', size: 42, weight: 900, color: '#450c72', gapAfter: 0 }
+            { text: 'Общий массаж', size: 25, weight: 800, color: '#24073d', gapAfter: 30 },
+            { text: 'СКИДКА', size: 21, weight: 800, color: '#450c72', gapAfter: 38 },
+            { text: '30%', size: 48, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
@@ -323,9 +317,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж лица', size: 20, weight: 700, color: '#ffffff', gapAfter: 28 },
-            { text: '20 минут', size: 22, weight: 800, color: '#ffffff', gapAfter: 30 },
-            { text: 'В ПОДАРОК', size: 18, weight: 900, color: '#ffd868', gapAfter: 0 }
+            { text: 'Массаж лица', size: 25, weight: 800, color: '#ffffff', gapAfter: 33 },
+            { text: '20 минут', size: 26, weight: 800, color: '#ffffff', gapAfter: 35 },
+            { text: 'В ПОДАРОК', size: 22, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         },
         {
@@ -334,10 +328,10 @@
           weight: 10,
           theme: 'cream',
           lines: [
-            { text: 'Общий массаж', size: 19, weight: 700, color: '#24073d', gapAfter: 22 },
-            { text: '2 часа', size: 19, weight: 700, color: '#24073d', gapAfter: 24 },
-            { text: 'СКИДКА', size: 16, weight: 800, color: '#450c72', gapAfter: 32 },
-            { text: '50%', size: 40, weight: 900, color: '#450c72', gapAfter: 0 }
+            { text: 'Общий массаж', size: 23, weight: 800, color: '#24073d', gapAfter: 26 },
+            { text: '2 часа', size: 23, weight: 800, color: '#24073d', gapAfter: 28 },
+            { text: 'СКИДКА', size: 20, weight: 800, color: '#450c72', gapAfter: 36 },
+            { text: '50%', size: 46, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
@@ -346,9 +340,9 @@
           weight: 22,
           theme: 'purple',
           lines: [
-            { text: 'Массаж головы', size: 19, weight: 700, color: '#ffffff', gapAfter: 28 },
-            { text: '15 минут', size: 22, weight: 800, color: '#ffffff', gapAfter: 30 },
-            { text: 'В ПОДАРОК', size: 18, weight: 900, color: '#ffd868', gapAfter: 0 }
+            { text: 'Массаж головы', size: 24, weight: 800, color: '#ffffff', gapAfter: 33 },
+            { text: '15 минут', size: 26, weight: 800, color: '#ffffff', gapAfter: 35 },
+            { text: 'В ПОДАРОК', size: 22, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         },
         {
@@ -357,9 +351,9 @@
           weight: 20,
           theme: 'cream',
           lines: [
-            { text: 'Массаж спины', size: 20, weight: 700, color: '#24073d', gapAfter: 25 },
-            { text: 'СКИДКА', size: 17, weight: 800, color: '#450c72', gapAfter: 34 },
-            { text: '10%', size: 42, weight: 900, color: '#450c72', gapAfter: 0 }
+            { text: 'Массаж спины', size: 25, weight: 800, color: '#24073d', gapAfter: 30 },
+            { text: 'СКИДКА', size: 21, weight: 800, color: '#450c72', gapAfter: 38 },
+            { text: '10%', size: 48, weight: 900, color: '#450c72', gapAfter: 0 }
           ]
         },
         {
@@ -368,10 +362,10 @@
           weight: 18,
           theme: 'purple',
           lines: [
-            { text: 'Массаж спины', size: 19, weight: 700, color: '#ffffff', gapAfter: 21 },
-            { text: 'и головы', size: 19, weight: 700, color: '#ffffff', gapAfter: 24 },
-            { text: 'СКИДКА', size: 16, weight: 800, color: '#ffd868', gapAfter: 32 },
-            { text: '10%', size: 40, weight: 900, color: '#ffd868', gapAfter: 0 }
+            { text: 'Массаж спины', size: 23, weight: 800, color: '#ffffff', gapAfter: 25 },
+            { text: 'и головы', size: 23, weight: 800, color: '#ffffff', gapAfter: 28 },
+            { text: 'СКИДКА', size: 20, weight: 800, color: '#ffd868', gapAfter: 36 },
+            { text: '10%', size: 46, weight: 900, color: '#ffd868', gapAfter: 0 }
           ]
         }
       ]
@@ -397,7 +391,7 @@
     const clientPhoneInput = document.getElementById('clientPhone');
     const bookingError = document.getElementById('bookingError');
 
-    const STORAGE_KEY = 'izobilie_wheel_exact_v10';
+    const STORAGE_KEY = 'izobilie_wheel_exact_v12';
     const count = CONFIG.sectors.length;
     const stepArc = (Math.PI * 2) / count;
 
@@ -534,7 +528,7 @@
         ctx.textBaseline = 'middle';
 
         const totalSpan = s.lines.reduce((acc, ln) => acc + ln.gapAfter, 0);
-        const centerY = -discR * 0.67;
+        const centerY = -discR * 0.68;
         let currentY = centerY - totalSpan / 2;
 
         s.lines.forEach((ln) => {
